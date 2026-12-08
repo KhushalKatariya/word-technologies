@@ -109,7 +109,7 @@
                         <div class="services-menu-grid">
                             @foreach ($navServices as $navService)
                                 <a class="dropdown-item"
-                                   href="{{ isset($navService['route']) ? route($navService['route']) : route('services').'#'.$navService['id'] }}">
+                                   href="{{ isset($navService['route']) ? route($navService['route']) : route('services.show', $navService['id']) }}">
                                     <span class="services-menu-icon">
                                         <x-service-icon :name="$navService['id']" />
                                     </span>
@@ -119,7 +119,7 @@
                         </div>
                         <div class="services-menu-footer">
                             <a class="fw-bold small text-decoration-none" href="{{ route('services') }}">
-                                View all 14 solutions &rarr;
+                                View all {{ count($navServices) }} solutions &rarr;
                             </a>
                             <a class="btn btn-sm btn-brand py-1 px-3" href="{{ route('contact') }}">
                                 Request Consultation
@@ -209,7 +209,7 @@
                     <ul class="map-footer-links">
                         @foreach ($navServices as $navService)
                             <li>
-                                <a href="{{ isset($navService['route']) ? route($navService['route']) : route('services').'#'.$navService['id'] }}">
+                                <a href="{{ isset($navService['route']) ? route($navService['route']) : route('services.show', $navService['id']) }}">
                                     {{ $navService['name'] }}
                                 </a>
                             </li>
@@ -311,10 +311,11 @@
                 <h2>Key Solutions</h2>
                 <ul class="list-unstyled d-grid gap-2 mb-0">
                     <li><a href="{{ route('services.biometric') }}">Biometric Time &amp; Attendance</a></li>
-                    <li><a href="{{ route('services') }}#video-surveillance">Video Surveillance (CCTV)</a></li>
-                    <li><a href="{{ route('services') }}#access-control">Access Control System</a></li>
-                    <li><a href="{{ route('services') }}#boom-barrier">Automatic Boom Barrier</a></li>
-                    <li><a href="{{ route('services') }}#elv-solutions">Extra Low Voltage (ELV)</a></li>
+                    <li><a href="{{ route('services.show', 'video-surveillance') }}">Video Surveillance (CCTV)</a></li>
+                    <li><a href="{{ route('services.show', 'access-control') }}">Access Control System</a></li>
+                    <li><a href="{{ route('services.show', 'boom-barrier') }}">Automatic Boom Barrier</a></li>
+                    <li><a href="{{ route('services.show', 'elv-solutions') }}">Extra Low Voltage (ELV)</a></li>
+                    <li><a href="{{ route('services.show', 'it-security-solutions') }}">IT &amp; Security Integration</a></li>
                 </ul>
             </div>
 

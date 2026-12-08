@@ -23,13 +23,16 @@
                 <div class="col-lg-6" data-reveal>
                     <span class="eyebrow">Who We Are</span>
                     <h2 class="display-6 fw-bold text-navy mt-2 mb-3">
-                        Electronics &amp; Integrated Technology Solutions
+                        IT, Security &amp; Integrated Technology Solutions
                     </h2>
                     <p class="text-secondary lh-lg">
-                        {{ $settings['about_intro'] ?? 'Official company introduction to be provided by Megha Electronics.' }}
+                        {{ $settings['about_intro'] ?? 'Megha Electronics delivers practical IT, security, and electronic infrastructure solutions across Biometric Time & Attendance Systems, Access Control, CCTV Surveillance, and Extra Low Voltage (ELV) networks—configured around each customer\'s operational requirements.' }}
+                    </p>
+                    <p class="text-secondary lh-lg">
+                        Our work covers consultancy, turnkey project execution, and system integration across Auto Identification, Access Control, Data Capturing, ERP Integration, Time &amp; Attendance, and customized software applications, backed by installation, commissioning, and ongoing servicing.
                     </p>
                     <p class="text-secondary lh-lg mb-4">
-                        Our solution portfolio spans biometric attendance, CCTV video surveillance, access control, automatic boom barriers, fire alarms, communication systems, and Extra Low Voltage (ELV) infrastructure tailored to modern premises.
+                        From offices, factories, and warehouses to schools, hospitals, hotels, and residential communities, we focus on dependable, cost-effective technology tailored to real premises needs.
                     </p>
                     <div class="d-flex flex-wrap gap-3">
                         <a href="{{ route('services') }}" class="btn btn-brand">
@@ -94,7 +97,7 @@
             <x-section-heading
                 eyebrow="Areas of Expertise"
                 title="Core Solution Domains"
-                description="Explore how our 14 core offerings come together across security, workforce operations, and building communication."
+                description="Explore how our {{ count(config('megha.services', [])) }} core offerings come together across security, workforce operations, IT integration, and building communication."
                 align="center"
             />
 
@@ -122,9 +125,9 @@
                 </div>
                 <div class="col-md-6 col-lg-3" data-reveal>
                     <article class="feature-card">
-                        <div class="icon-tile" aria-hidden="true"><x-service-icon name="epabx-system" /></div>
-                        <h3>Communication &amp; ELV</h3>
-                        <p>EPABX, Public Announcement Systems, GPS Vehicle Tracking, and integrated ELV Infrastructure.</p>
+                        <div class="icon-tile" aria-hidden="true"><x-service-icon name="it-security-solutions" /></div>
+                        <h3>IT Integration &amp; ELV</h3>
+                        <p>EPABX, Public Announcement, GPS Fleet Tracking, ERP Integration, and Extra Low Voltage (ELV).</p>
                     </article>
                 </div>
             </div>
@@ -132,6 +135,27 @@
     </section>
 
     <section class="section-space bg-surface">
+        <div class="container">
+            <x-section-heading
+                eyebrow="How We Deliver"
+                title="Consultancy, Installation, Integration &amp; Maintenance"
+                description="End-to-end delivery structured around your site specifications and long-term operational reliability."
+                align="center"
+            />
+
+            <div class="workflow-grid">
+                @foreach (config('megha.lifecycle_stages', []) as $stage)
+                    <article class="workflow-step-card" data-reveal>
+                        <div class="workflow-step-badge">{{ $stage['step'] }}</div>
+                        <h3>{{ $stage['title'] }}</h3>
+                        <p>{{ $stage['description'] }}</p>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="section-space soft-band">
         <div class="container">
             <div class="cta-band d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4" data-reveal>
                 <div>

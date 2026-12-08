@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\GalleryImage;
@@ -82,6 +83,51 @@ class SiteController extends Controller
     public function biometric(): View
     {
         return view('site.biometric', [
+            'settings' => $this->settings(),
+        ]);
+    }
+
+    public function service(string $slug): View
+    {
+        $catalog = collect(config('megha.services', []));
+        $matched = $catalog->firstWhere('id', $slug);
+
+        if ($matched !== null) {
+            $relatedServices = $catalog
+                ->where('id', '!=', $slug)
+                ->sortByDesc(fn (array $item) => $item['category'] === ($matched['category'] ?? ''))
+                ->take(3)
+                ->values();
+
+            return view('site.service', [
+                'service' => $matched,
+                'relatedServices' => $relatedServices,
+                'settings' => $this->settings(),
+            ]);
+        }
+
+        $dbService = Service::query()
+            ->where('is_published', true)
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $serviceData = [
+            'id' => $dbService->slug,
+            'name' => $dbService->name,
+            'category' => 'service',
+            'category_label' => 'Our Services',
+            'summary' => $dbService->summary,
+            'description' => $dbService->description,
+            'image_path' => $dbService->image_path,
+            'meta_title' => $dbService->meta_title,
+            'meta_description' => $dbService->meta_description,
+            'features' => [],
+            'applications' => [],
+        ];
+
+        return view('site.service', [
+            'service' => $serviceData,
+            'relatedServices' => $catalog->take(3)->values(),
             'settings' => $this->settings(),
         ]);
     }

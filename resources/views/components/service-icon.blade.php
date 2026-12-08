@@ -117,6 +117,14 @@
         </svg>
         @break
 
+    @case('it-security-solutions')
+        <svg {{ $attributes->merge(['viewBox' => '0 0 24 24', 'fill' => 'none', 'aria-hidden' => 'true']) }}>
+            <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            <path d="M12 7.5 9 9v2c0 1.8 1.3 3.1 3 3.6 1.7-.5 3-1.8 3-3.6V9l-3-1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        @break
+
     @default
         <svg {{ $attributes->merge(['viewBox' => '0 0 24 24', 'fill' => 'none', 'aria-hidden' => 'true']) }}>
             <path d="M12 3 4 7v5c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V7l-8-4Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>

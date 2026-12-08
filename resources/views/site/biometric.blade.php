@@ -82,11 +82,11 @@
                     </h2>
 
                     <p class="text-secondary mt-3 lh-lg">
-                        Biometric Time &amp; Attendance solutions help organizations record employee attendance accurately and simplify daily workforce administration.
+                        Biometric Time &amp; Attendance solutions give organizations a flexible way to manage complex shift rules and employee attendance tracking—eliminating manual register errors and simplifying daily HR workflows.
                     </p>
 
                     <p class="text-secondary lh-lg">
-                        Depending on your selected system, capabilities support attendance monitoring, holiday and absence tracking, leave reports, and graphical reporting.
+                        Built to generate daily logs, holiday and absence schedules, and daily, monthly, and yearly leave reports with graphical summaries, the platform can also connect seamlessly with <a href="{{ route('services.show', 'payroll-management') }}">Payroll Management Software</a> and <a href="{{ route('services.show', 'multi-location-attendance') }}">Multi-Location Attendance</a>.
                     </p>
 
                     <a href="{{ route('contact', ['interest' => 'Biometric Time & Attendance']) }}"

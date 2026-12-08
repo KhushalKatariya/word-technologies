@@ -10,7 +10,9 @@
     $summary = $isModel ? $service->summary : ($service['summary'] ?? ($service['desc'] ?? ''));
     $iconKey = $isModel ? ($service->slug ?? 'default') : ($service['id'] ?? 'default');
     $categoryLabel = $isModel ? 'Published Service' : ($service['category_label'] ?? null);
-    $linkUrl = $href ?? ($isModel ? route('contact', ['interest' => $name]) : (isset($service['route']) ? route($service['route']) : route('services').'#'.($service['id'] ?? '')));
+    $linkUrl = $href ?? ($isModel
+        ? route('services.show', $service->slug)
+        : (isset($service['route']) ? route($service['route']) : route('services.show', $service['id'])));
 @endphp
 
 <article {{ $attributes->merge(['class' => 'service-card-modern h-100 d-flex flex-column']) }}>

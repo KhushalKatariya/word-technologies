@@ -12,6 +12,8 @@
         'Automatic Boom Barrier',
         'Fire Alarm System',
         'Extra Low Voltage (ELV) Solutions',
+        'IT & Security Integration Solutions',
+        'Multi Location Attendance Solution',
     ];
 @endphp
 
@@ -218,7 +220,7 @@
                                 Not sure which CCTV, biometric terminal, or ELV configuration suits your premises? Browse our services overview first.
                             </p>
                             <a href="{{ route('services') }}" class="service-read-more">
-                                Explore all 14 services <span aria-hidden="true">&rarr;</span>
+                                Explore all {{ count(config('megha.services', [])) }} services <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
                     </div>

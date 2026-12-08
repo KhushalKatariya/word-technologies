@@ -8,12 +8,10 @@ use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
-
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\AdminOnly;
-
 use Illuminate\Support\Facades\Route;
 
 // ===============================
@@ -41,6 +39,10 @@ Route::get('/services', [SiteController::class, 'services'])
 Route::get('/services/biometric-time-attendance', [SiteController::class, 'biometric'])
     ->name('services.biometric');
 
+// Individual Service Detail Page
+Route::get('/services/{slug}', [SiteController::class, 'service'])
+    ->name('services.show');
+
 // Gallery
 Route::get('/gallery', [SiteController::class, 'gallery'])
     ->name('gallery');
@@ -64,7 +66,6 @@ Route::get('/terms-and-conditions', [SiteController::class, 'terms'])
 Route::get('/sitemap.xml', SitemapController::class)
     ->name('sitemap');
 
-
 // ===============================
 // ADMIN AUTHENTICATION ROUTES
 // ===============================
@@ -76,7 +77,6 @@ Route::get('/admin/login', [AdminAuthController::class, 'create'])
 Route::post('/admin/login', [AdminAuthController::class, 'store'])
     ->middleware(['guest', 'throttle:5,1'])
     ->name('admin.login.store');
-
 
 // ===============================
 // ADMIN PANEL ROUTES

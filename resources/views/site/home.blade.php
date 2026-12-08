@@ -25,7 +25,7 @@
             'desc' => 'Indoor, outdoor, dome, IR dome, and PTZ camera configurations tailored for offices, schools, shops, and homes.',
             'image' => null,
             'icon' => 'video-surveillance',
-            'url' => route('services').'#video-surveillance',
+            'url' => route('services.show', 'video-surveillance'),
             'cta' => 'Explore CCTV Solutions',
         ],
         [
@@ -34,41 +34,41 @@
             'desc' => 'Consultancy, design, installation, and commissioning across CCTV, access control, network cabling, and fire alarms.',
             'image' => null,
             'icon' => 'elv-solutions',
-            'url' => route('services').'#elv-solutions',
+            'url' => route('services.show', 'elv-solutions'),
             'cta' => 'Explore ELV Solutions',
         ],
     ];
 
     $whyChooseItems = [
         [
+            'icon' => 'it-security-solutions',
+            'title' => 'Consultancy & System Design',
+            'desc' => 'Structured advisory and tailored architecture across auto identification, access control, CCTV, and ELV systems.',
+        ],
+        [
             'icon' => 'elv-solutions',
-            'title' => 'Innovation',
-            'desc' => 'Innovating technologies for a better tomorrow through practical electronic security and automation systems.',
+            'title' => 'Turnkey Integration',
+            'desc' => 'End-to-end execution connecting biometric devices, ERP workflows, payroll software, and building infrastructure.',
         ],
         [
             'icon' => 'video-surveillance',
-            'title' => 'Comprehensive Technology',
-            'desc' => '14 integrated solution categories spanning biometric workforce tools, surveillance, access control, and ELV.',
-        ],
-        [
-            'icon' => 'multi-location-attendance',
-            'title' => 'Tailored Premises Planning',
-            'desc' => 'Solutions planned around your specific building layout, operational workflow, and verified product specifications.',
+            'title' => 'Configurable Solutions',
+            'desc' => 'Hardware and software offered in flexible configurations matched to your site layout and operational goals.',
         ],
         [
             'icon' => 'access-control',
-            'title' => 'Transparent Consultation',
-            'desc' => 'Clear communication from initial requirement review through system selection and deployment guidance.',
+            'title' => 'Centralized Control',
+            'desc' => 'Real-time attendance, visitor tracking, and multi-door access administration from unified management interfaces.',
         ],
         [
             'icon' => 'guard-tour',
-            'title' => 'Multi-Environment Readiness',
-            'desc' => 'Designed to serve corporate offices, educational institutions, industrial facilities, and residential communities.',
+            'title' => 'Multi-Industry Readiness',
+            'desc' => 'Practical deployments for offices, manufacturing units, schools, hospitals, hotels, and residential communities.',
         ],
         [
             'icon' => 'epabx-system',
-            'title' => 'Dedicated Partnership',
-            'desc' => 'Connect directly with the Megha Electronics team to discuss new installations, upgrades, or service enquiries.',
+            'title' => 'Installation & Maintenance',
+            'desc' => 'Dependable commissioning, team handover, and responsive post-installation technical support.',
         ],
     ];
 @endphp
@@ -126,19 +126,19 @@
                             <span class="hero-trust-check" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </span>
-                            <span>14 Core Technology Solutions</span>
+                            <span>{{ count($homeServices) }} Integrated Solutions</span>
                         </div>
                         <div class="hero-trust-item">
                             <span class="hero-trust-check" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </span>
-                            <span>Commercial &amp; Institutional Focus</span>
+                            <span>Consultancy &amp; Turnkey Delivery</span>
                         </div>
                         <div class="hero-trust-item">
                             <span class="hero-trust-check" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </span>
-                            <span>End-to-End ELV Consultation</span>
+                            <span>Security, Workforce &amp; ELV</span>
                         </div>
                     </div>
                 </div>
@@ -259,6 +259,9 @@
                 </button>
                 <button type="button" class="service-filter-btn" data-service-filter="communication" aria-pressed="false">
                     Communication &amp; ELV
+                </button>
+                <button type="button" class="service-filter-btn" data-service-filter="it_integration" aria-pressed="false">
+                    IT &amp; Integration
                 </button>
             </div>
 
@@ -412,8 +415,8 @@
                     <x-section-heading
                         class="mb-4"
                         eyebrow="About Megha Electronics"
-                        title="Technology, with a forward-looking perspective."
-                        :description="$settings['about_intro'] ?? 'Discover innovative electronics and technology solutions from Megha Electronics. We focus on practical security, workforce management, and ELV systems for modern spaces.'"
+                        title="IT, Security &amp; ELV Solutions Built Around Your Operations."
+                        :description="$settings['about_intro'] ?? 'Megha Electronics provides IT and security solutions across Biometric Time & Attendance, Access Control, CCTV Surveillance, and Extra Low Voltage (ELV) systems. From consultancy and system integration to installation and maintenance, we configure solutions to match your premises requirements.'"
                     />
 
                     <div class="row g-3 mb-4">

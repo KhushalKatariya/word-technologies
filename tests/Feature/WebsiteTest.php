@@ -26,6 +26,14 @@ class WebsiteTest extends TestCase
             $this->get(route($name))->assertOk();
         }
 
+        foreach (array_keys(collect(config('megha.services'))->keyBy('id')->all()) as $serviceSlug) {
+            if ($serviceSlug !== 'biometric-time-attendance') {
+                $this->get(route('services.show', $serviceSlug))->assertOk();
+            }
+        }
+
+        $this->get(route('services.show', 'non-existent-service'))->assertNotFound();
+
         $this->get(route('sitemap'))->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
     }
 

@@ -114,12 +114,10 @@
                                 Enquire Now &rarr;
                             </a>
 
-                            @if (!empty($service['route']))
-                                <a href="{{ route($service['route']) }}"
-                                   class="btn btn-outline-brand">
-                                    Dedicated Overview
-                                </a>
-                            @endif
+                            <a href="{{ isset($service['route']) ? route($service['route']) : route('services.show', $service['id']) }}"
+                               class="btn btn-outline-brand">
+                                View Full Details
+                            </a>
                         </div>
                     </div>
 
@@ -154,6 +152,28 @@
             </div>
         </section>
     @endforeach
+
+    <!-- LIFECYCLE DELIVERY -->
+    <section class="section-space soft-band">
+        <div class="container">
+            <x-section-heading
+                eyebrow="Service Delivery"
+                title="Consultancy, Installation, Integration &amp; Maintenance"
+                description="Comprehensive lifecycle support from initial planning and hardware configuration through commissioning and ongoing servicing."
+                align="center"
+            />
+
+            <div class="workflow-grid">
+                @foreach (config('megha.lifecycle_stages', []) as $stage)
+                    <article class="workflow-step-card" data-reveal>
+                        <div class="workflow-step-badge">{{ $stage['step'] }}</div>
+                        <h3>{{ $stage['title'] }}</h3>
+                        <p>{{ $stage['description'] }}</p>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
 
     <!-- FINAL CTA -->
     <section class="section-space bg-surface">
