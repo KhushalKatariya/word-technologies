@@ -20,7 +20,10 @@ class WebsiteTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Innovating Technologies for a Better Tomorrow')
-            ->assertSee('Product information coming soon');
+            ->assertSee('Product information coming soon')
+            ->assertSee('heroBannerSlider', false)
+            ->assertSee('scrollToTopBtn', false)
+            ->assertSee('data-theme-toggle', false);
 
         foreach (['about', 'products.index', 'services', 'services.biometric', 'gallery', 'contact', 'privacy', 'terms', 'admin.login'] as $name) {
             $this->get(route($name))->assertOk();

@@ -163,7 +163,7 @@
                     <h2 class="h2 fw-bold mb-2 mt-2 text-white">Let’s discuss your requirements</h2>
                     <p class="mb-0 text-white-50">Get in touch with the Megha Electronics team to explore the right solutions.</p>
                 </div>
-                <a class="btn btn-light rounded-pill px-4 py-3 fw-bold text-navy flex-shrink-0" href="{{ route('contact') }}">
+                <a class="btn btn-light rounded-pill px-4 py-3 fw-bold text-dark flex-shrink-0" href="{{ route('contact') }}">
                     Contact Us &rarr;
                 </a>
             </div>

@@ -7,6 +7,19 @@
     <meta name="robots" content="noindex,nofollow">
     <title>@yield('title', 'Admin | MEGHA ELECTRONICS')</title>
 
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('megha-theme');
+                var theme = (saved === 'dark' || saved === 'light')
+                    ? saved
+                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -36,6 +49,7 @@
                         <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}" href="{{ route('admin.settings.edit') }}">Settings</a></li>
                     </ul>
                     <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+                        <x-theme-toggle class="theme-toggle-btn--on-dark" />
                         <a class="btn btn-sm btn-outline-info rounded-pill px-3" href="{{ route('home') }}" target="_blank" rel="noopener">View Site &nearr;</a>
                         <form method="post" action="{{ route('admin.logout') }}">
                             @csrf
@@ -66,6 +80,9 @@
         @yield('content')
     </main>
 
+    <x-scroll-to-top />
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="{{ asset('js/site.js') }}?v={{ file_exists(public_path('js/site.js')) ? filemtime(public_path('js/site.js')) : '1' }}" defer></script>
 </body>
 </html>

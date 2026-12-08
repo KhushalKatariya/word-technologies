@@ -29,7 +29,7 @@
         <div class="container">
             <div class="row g-5 align-items-start">
                 <div class="col-lg-6" data-reveal>
-                    <div class="p-3 bg-white border rounded-4 shadow-sm">
+                    <div class="contact-card p-3">
                         @if ($product->image_path)
                             <img class="w-100 rounded-3"
                                  style="height:auto;max-height:520px;object-fit:cover;"

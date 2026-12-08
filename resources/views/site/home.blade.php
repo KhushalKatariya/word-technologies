@@ -5,6 +5,7 @@
 
 @section('content')
 @php
+    $heroSlides = config('megha.hero_slides', []);
     $homeServices = config('megha.services', []);
     $workflowSteps = config('megha.workflow_steps', []);
     $faqs = config('megha.faqs', []);
@@ -23,7 +24,7 @@
             'tag' => 'Visual Security',
             'title' => 'Video Surveillance (CCTV)',
             'desc' => 'Indoor, outdoor, dome, IR dome, and PTZ camera configurations tailored for offices, schools, shops, and homes.',
-            'image' => null,
+            'image' => 'images/slide-cctv.jpg',
             'icon' => 'video-surveillance',
             'url' => route('services.show', 'video-surveillance'),
             'cta' => 'Explore CCTV Solutions',
@@ -32,7 +33,7 @@
             'tag' => 'Building Infrastructure',
             'title' => 'Extra Low Voltage (ELV) & Access',
             'desc' => 'Consultancy, design, installation, and commissioning across CCTV, access control, network cabling, and fire alarms.',
-            'image' => null,
+            'image' => 'images/hero-showcase.jpg',
             'icon' => 'elv-solutions',
             'url' => route('services.show', 'elv-solutions'),
             'cta' => 'Explore ELV Solutions',
@@ -75,117 +76,152 @@
 
 <main>
 
-    <!-- HERO SECTION -->
-    <section class="hero-modern">
-        @if (!empty($settings['home_hero_image']))
-            <img class="hero-photo"
-                 src="{{ asset('storage/'.$settings['home_hero_image']) }}"
-                 alt=""
-                 fetchpriority="high">
-        @endif
+    <!-- FULL-WIDTH HOMEPAGE HERO BANNER SLIDER -->
+    <section class="hero-banner-section" aria-label="Featured electronics and security solutions">
+        <div id="heroBannerSlider"
+             class="carousel slide carousel-fade"
+             data-bs-ride="carousel"
+             data-bs-interval="4500"
+             data-bs-pause="hover"
+             data-bs-touch="true">
 
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb--one" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb--two" aria-hidden="true"></div>
+            <!-- Pagination Dots -->
+            <div class="carousel-indicators hero-slider-indicators">
+                @foreach ($heroSlides as $idx => $slide)
+                    <button type="button"
+                            data-bs-target="#heroBannerSlider"
+                            data-bs-slide-to="{{ $idx }}"
+                            class="{{ $idx === 0 ? 'active' : '' }}"
+                            aria-current="{{ $idx === 0 ? 'true' : 'false' }}"
+                            aria-label="Slide {{ $idx + 1 }}: {{ $slide['title'] }}"></button>
+                @endforeach
+            </div>
 
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-7">
-                    <span class="hero-eyebrow">
-                        <span class="eyebrow-dot" aria-hidden="true"></span>
-                        MEGHA ELECTRONICS
-                    </span>
+            <!-- Slides -->
+            <div class="carousel-inner">
+                @foreach ($heroSlides as $idx => $slide)
+                    @php
+                        $customSlideImg = ($idx === 0 && !empty($settings['home_hero_image']))
+                            ? asset('storage/'.$settings['home_hero_image'])
+                            : null;
+                        $slideImagePath = (!empty($slide['image']) && file_exists(public_path($slide['image'])))
+                            ? asset($slide['image'])
+                            : ((!empty($slide['fallback_image']) && file_exists(public_path($slide['fallback_image'])))
+                                ? asset($slide['fallback_image'])
+                                : null);
+                        $resolvedImage = $customSlideImg ?? $slideImagePath;
 
-                    <h1 class="hero-title mt-4">
-                        {{ $settings['home_hero_title'] ?? 'Innovating Technologies for a Better Tomorrow' }}
-                    </h1>
+                        $ctaUrl = isset($slide['cta_param'])
+                            ? route($slide['cta_route'], $slide['cta_param'])
+                            : route($slide['cta_route']);
+                        $secondaryUrl = isset($slide['secondary_route'])
+                            ? route($slide['secondary_route'])
+                            : route('contact');
 
-                    <p class="hero-lead mt-4 mb-0">
-                        {{ $settings['home_hero_text'] ?? 'Discover innovative electronics and technology solutions from Megha Electronics. Smart security, biometric attendance, CCTV surveillance, and integrated ELV infrastructure.' }}
-                    </p>
+                        $slideTitle = ($idx === 3 && !empty($settings['home_hero_title']))
+                            ? $settings['home_hero_title']
+                            : $slide['title'];
+                        $slideDesc = ($idx === 3 && !empty($settings['home_hero_text']))
+                            ? $settings['home_hero_text']
+                            : $slide['description'];
+                    @endphp
 
-                    <div class="d-flex flex-wrap gap-3 mt-4 pt-1">
-                        <a href="{{ route('contact') }}" class="btn btn-brand">
-                            Book a Service
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </a>
+                    <div class="carousel-item hero-slide {{ $idx === 0 ? 'active' : '' }}">
+                        <div class="hero-slide-media">
+                            @if ($resolvedImage)
+                                <img src="{{ $resolvedImage }}"
+                                     alt="{{ $slideTitle }}"
+                                     class="hero-slide-bg"
+                                     @if ($idx === 0) fetchpriority="high" @else loading="lazy" @endif>
+                            @else
+                                <div class="hero-slide-fallback-bg" aria-hidden="true"></div>
+                            @endif
+                            <div class="hero-slide-scrim" aria-hidden="true"></div>
+                            <div class="hero-grid-bg" aria-hidden="true"></div>
+                        </div>
 
-                        <a href="{{ route('services') }}" class="btn btn-hero-ghost">
-                            Explore Our Services
-                        </a>
+                        <div class="container hero-slide-content-wrap">
+                            <div class="hero-slide-content">
+                                <span class="hero-eyebrow">
+                                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                                    {{ $slide['eyebrow'] }}
+                                </span>
 
-                        <a href="{{ route('products.index') }}" class="btn btn-hero-ghost">
-                            Browse Products
-                        </a>
+                                @if ($idx === 0)
+                                    <h1 class="hero-slide-title mt-3">{{ $slideTitle }}</h1>
+                                @else
+                                    <h2 class="hero-slide-title mt-3">{{ $slideTitle }}</h2>
+                                @endif
+
+                                <p class="hero-slide-desc mt-3 mb-0">{{ $slideDesc }}</p>
+
+                                <div class="d-flex flex-wrap gap-3 mt-4 pt-1">
+                                    <a href="{{ $ctaUrl }}" class="btn btn-brand hero-slide-cta">
+                                        {{ $slide['cta_label'] }}
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </a>
+
+                                    @if (!empty($slide['secondary_label']))
+                                        <a href="{{ $secondaryUrl }}" class="btn btn-hero-ghost hero-slide-cta">
+                                            {{ $slide['secondary_label'] }}
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                @endforeach
+            </div>
 
-                    <div class="hero-trust-strip">
-                        <div class="hero-trust-item">
-                            <span class="hero-trust-check" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </span>
-                            <span>{{ count($homeServices) }} Integrated Solutions</span>
-                        </div>
-                        <div class="hero-trust-item">
-                            <span class="hero-trust-check" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </span>
-                            <span>Consultancy &amp; Turnkey Delivery</span>
-                        </div>
-                        <div class="hero-trust-item">
-                            <span class="hero-trust-check" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </span>
-                            <span>Security, Workforce &amp; ELV</span>
-                        </div>
-                    </div>
+            <!-- Previous / Next Controls -->
+            <button class="carousel-control-prev hero-slider-control"
+                    type="button"
+                    data-bs-target="#heroBannerSlider"
+                    data-bs-slide="prev"
+                    aria-label="Previous slide">
+                <span class="hero-control-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+            </button>
+            <button class="carousel-control-next hero-slider-control"
+                    type="button"
+                    data-bs-target="#heroBannerSlider"
+                    data-bs-slide="next"
+                    aria-label="Next slide">
+                <span class="hero-control-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+            </button>
+        </div>
+
+        <!-- Verified Business Summary Bar -->
+        <div class="hero-trust-banner">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2 fw-bold hero-tagline-pill">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    <span>MEGHA ELECTRONICS &mdash; Innovating Technologies for a Better Tomorrow</span>
                 </div>
 
-                <div class="col-lg-5">
-                    <div class="hero-showcase-wrap">
-                        <div class="hero-floating-badge hero-floating-badge--top d-none d-sm-flex">
-                            <span class="hero-floating-icon">
-                                <x-service-icon name="biometric-time-attendance" />
-                            </span>
-                            <div>
-                                <strong>Biometric &amp; Access</strong>
-                                <span>Workforce &amp; entry management</span>
-                            </div>
-                        </div>
-
-                        <div class="hero-showcase-card">
-                            <div class="hero-showcase-media">
-                                @if (!empty($settings['home_hero_image']))
-                                    <img src="{{ asset('storage/'.$settings['home_hero_image']) }}"
-                                         alt="Megha Electronics integrated technology solutions"
-                                         fetchpriority="high">
-                                @elseif (file_exists(public_path('images/hero-showcase.jpg')))
-                                    <img src="{{ asset('images/hero-showcase.jpg') }}"
-                                         alt="Modern electronic security and smart building infrastructure"
-                                         fetchpriority="high">
-                                @else
-                                    <div class="intro-mark w-100 h-100 rounded-3">
-                                        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                                            <rect x="24" y="24" width="32" height="32" rx="5" stroke="currentColor" stroke-width="2"/>
-                                            <path d="M31 16v8m9-8v8m9-8v8m7 7h8m-8 9h8m-8 9h8m-41-27h8m-8 9h8m-8 9h8m7 24v-8m9 8v-8m9 8v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                            <path d="M34 34h12v12H34z" fill="currentColor" fill-opacity=".4"/>
-                                        </svg>
-                                    </div>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="hero-floating-badge hero-floating-badge--bottom d-none d-sm-flex">
-                            <span class="hero-floating-icon">
-                                <x-service-icon name="video-surveillance" />
-                            </span>
-                            <div>
-                                <strong>CCTV &amp; ELV Systems</strong>
-                                <span>Integrated premises security</span>
-                            </div>
-                        </div>
+                <div class="d-flex flex-wrap gap-3 gap-lg-4">
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-check" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span>{{ count($homeServices) }} Integrated Solutions</span>
+                    </div>
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-check" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span>Consultancy &amp; Turnkey Delivery</span>
+                    </div>
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-check" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span>Security, Workforce &amp; ELV</span>
                     </div>
                 </div>
             </div>
@@ -211,11 +247,6 @@
                                     <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}" loading="lazy">
                                 @else
                                     <div class="intro-mark w-100 h-100 rounded-0 position-relative">
-                                        <svg class="position-absolute inset-0 w-100 h-100 opacity-25" viewBox="0 0 320 200" fill="none" aria-hidden="true">
-                                            <path d="M0 40h320M0 100h320M0 160h320M80 0v200M160 0v200M240 0v200" stroke="#67E8F9" stroke-width="0.75"/>
-                                            <circle cx="160" cy="100" r="56" stroke="#67E8F9" stroke-width="1" stroke-dasharray="4 4"/>
-                                            <circle cx="160" cy="100" r="82" stroke="#2563EB" stroke-width="1"/>
-                                        </svg>
                                         <x-service-icon :name="$item['icon']" style="width:62px;height:62px;position:relative;z-index:1;color:#67E8F9;" />
                                     </div>
                                 @endif
@@ -421,7 +452,7 @@
 
                     <div class="row g-3 mb-4">
                         <div class="col-sm-6">
-                            <div class="p-3 rounded-4 bg-white border">
+                            <div class="theme-mini-card p-3 rounded-4 border h-100">
                                 <span class="eyebrow d-block mb-1">Mission</span>
                                 <p class="small text-secondary mb-0">
                                     {{ Str::limit($settings['mission'] ?? 'Delivering reliable electronic security and communication systems tailored to real-world premises.', 120) }}
@@ -429,7 +460,7 @@
                             </div>
                         </div>
                         <div class="col-sm-6">
-                            <div class="p-3 rounded-4 bg-white border">
+                            <div class="theme-mini-card p-3 rounded-4 border h-100">
                                 <span class="eyebrow d-block mb-1">Vision</span>
                                 <p class="small text-secondary mb-0">
                                     {{ Str::limit($settings['vision'] ?? 'Innovating technologies for a better tomorrow across workplaces and communities.', 120) }}
@@ -576,7 +607,7 @@
                 </div>
 
                 <div class="d-flex flex-wrap gap-3 flex-shrink-0">
-                    <a class="btn btn-light rounded-pill px-4 py-3 fw-bold text-navy"
+                    <a class="btn btn-light rounded-pill px-4 py-3 fw-bold text-dark"
                        href="{{ route('contact') }}">
                         Book a Service &rarr;
                     </a>

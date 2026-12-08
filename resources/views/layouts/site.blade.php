@@ -19,6 +19,19 @@
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
 
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('megha-theme');
+                var theme = (saved === 'dark' || saved === 'light')
+                    ? saved
+                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -73,15 +86,18 @@
             <img src="{{ asset('images/megha-logo.jpg') }}" alt="Megha Electronics Logo">
         </a>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#siteNavigation"
-                aria-controls="siteNavigation"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+            <x-theme-toggle />
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#siteNavigation"
+                    aria-controls="siteNavigation"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
 
         <div class="collapse navbar-collapse" id="siteNavigation">
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
@@ -141,6 +157,10 @@
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"
                        href="{{ route('contact') }}">Contact Us</a>
+                </li>
+
+                <li class="nav-item d-none d-lg-flex align-items-center ms-lg-1">
+                    <x-theme-toggle />
                 </li>
 
                 <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
@@ -350,6 +370,8 @@
         </div>
     </div>
 </footer>
+
+<x-scroll-to-top />
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('js/site.js') }}?v={{ file_exists(public_path('js/site.js')) ? filemtime(public_path('js/site.js')) : '1' }}" defer></script>

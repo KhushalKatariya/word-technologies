@@ -1,6 +1,54 @@
 <?php
 
 return [
+    'hero_slides' => [
+        [
+            'eyebrow' => 'SMART SECURITY SOLUTIONS',
+            'title' => 'CCTV Surveillance & Integrated Security Systems',
+            'description' => 'High-resolution indoor, outdoor, dome, and PTZ surveillance paired with professional security integration for offices, institutions, and homes.',
+            'image' => 'images/slide-cctv.jpg',
+            'fallback_image' => 'images/hero-showcase.jpg',
+            'cta_label' => 'Explore Solutions',
+            'cta_route' => 'services',
+            'secondary_label' => 'Request a Quote',
+            'secondary_route' => 'contact',
+        ],
+        [
+            'eyebrow' => 'BIOMETRIC ATTENDANCE SOLUTIONS',
+            'title' => 'Smart Employee Attendance & Workforce Management',
+            'description' => 'Streamline biometric authentication, daily shift monitoring, leave tracking, and multi-location reporting for modern organizations.',
+            'image' => 'images/biometric-solution.jpg',
+            'fallback_image' => 'images/hero-showcase.jpg',
+            'cta_label' => 'Explore Products',
+            'cta_route' => 'products.index',
+            'secondary_label' => 'Biometric Overview',
+            'secondary_route' => 'services.biometric',
+        ],
+        [
+            'eyebrow' => 'ACCESS CONTROL SOLUTIONS',
+            'title' => 'Smart Door Access & Secure Entry Management',
+            'description' => 'Open-architecture door controllers, Wiegand readers, electromagnetic locks, and boom barriers built for centralized facility governance.',
+            'image' => 'images/hero-showcase.jpg',
+            'fallback_image' => 'images/biometric-solution.jpg',
+            'cta_label' => 'Discover More',
+            'cta_route' => 'services.show',
+            'cta_param' => 'access-control',
+            'secondary_label' => 'All Security Systems',
+            'secondary_route' => 'services',
+        ],
+        [
+            'eyebrow' => 'MEGHA ELECTRONICS • ELV & IT INTEGRATION',
+            'title' => 'Complete Electronics & Technology Solutions',
+            'description' => 'Consultancy, professional installation, system integration, and reliable technical support across ELV, EPABX, fire alarms, and automation.',
+            'image' => null,
+            'fallback_image' => 'images/hero-showcase.jpg',
+            'cta_label' => 'Contact Us',
+            'cta_route' => 'contact',
+            'secondary_label' => 'About Megha Electronics',
+            'secondary_route' => 'about',
+        ],
+    ],
+
     'categories' => [
         'workforce' => 'Workforce & Attendance',
         'security' => 'Security & Surveillance',

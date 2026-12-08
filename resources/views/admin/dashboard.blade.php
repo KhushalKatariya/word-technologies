@@ -9,7 +9,7 @@
         <h1 class="h2 fw-bold text-navy mt-1 mb-0">Dashboard</h1>
     </div>
     <div class="d-flex flex-wrap align-items-center gap-2">
-        <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill">
+        <span class="badge theme-mini-card text-secondary border px-3 py-2 rounded-pill">
             Signed in as {{ auth()->user()->name }}
         </span>
         <a href="{{ route('admin.products.create') }}" class="btn btn-sm btn-brand">+ Add Product</a>

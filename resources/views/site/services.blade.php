@@ -190,7 +190,7 @@
                 </p>
 
                 <a href="{{ route('contact') }}"
-                   class="btn btn-light rounded-pill px-4 py-3 fw-bold text-navy mt-3">
+                   class="btn btn-light rounded-pill px-4 py-3 fw-bold text-dark mt-3">
                     Request a Quote &rarr;
                 </a>
             </div>

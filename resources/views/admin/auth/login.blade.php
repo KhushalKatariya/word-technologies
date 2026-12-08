@@ -7,9 +7,12 @@
     <div class="col-sm-10 col-md-7 col-lg-5">
         <div class="admin-panel p-4 p-md-5 shadow-lg border-0">
             <div class="mb-4">
-                <a href="{{ route('home') }}" class="d-inline-block mb-3">
-                    <img src="{{ asset('images/megha-logo.jpg') }}" alt="Megha Electronics" style="height:52px;width:auto;">
-                </a>
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <a href="{{ route('home') }}" class="brand-lockup">
+                        <img src="{{ asset('images/megha-logo.jpg') }}" alt="Megha Electronics" style="height:56px;width:auto;">
+                    </a>
+                    <x-theme-toggle />
+                </div>
                 <span class="eyebrow d-block">Admin Portal</span>
                 <h1 class="h3 fw-bold text-navy mt-1 mb-1">Administrator sign in</h1>
                 <p class="text-secondary small mb-0">Authorized access for managing Megha Electronics content and enquiries.</p>

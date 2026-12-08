@@ -214,7 +214,7 @@
                             </div>
                         @endif
 
-                        <div class="contact-card bg-light border-0">
+                        <div class="contact-card theme-mini-card">
                             <span class="eyebrow d-block">Need Help Choosing?</span>
                             <p class="small text-secondary mt-2 mb-3">
                                 Not sure which CCTV, biometric terminal, or ELV configuration suits your premises? Browse our services overview first.
