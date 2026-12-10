@@ -5,21 +5,17 @@
 
 @section('content')
 <main>
-    <section class="page-hero-modern">
-        <div class="container">
-            <x-breadcrumb :items="[['label' => 'Terms & Conditions']]" />
-            <span class="eyebrow-pill">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                Legal
-            </span>
-            <h1>Terms &amp; Conditions</h1>
-            <p>Terms for using this website.</p>
-        </div>
-    </section>
+    <x-page-hero
+        variant="aurora"
+        eyebrow="Legal"
+        title="Terms &amp; Conditions"
+        subtitle="Terms for using the Megha Electronics website."
+        :breadcrumbs="[['label' => 'Terms & Conditions']]"
+    />
 
-    <section class="section-space bg-surface">
+    <section class="section-space band-soft-mesh">
         <div class="container">
-            <div class="contact-card legal-copy mx-auto">
+            <div class="contact-card legal-copy mx-auto" data-reveal>
                 <div class="alert alert-info border-0 rounded-3 mb-4">
                     <strong>Implementation note:</strong> This is a draft template and is not legal advice. The company must insert its legal entity details, applicable jurisdiction and final terms before publication.
                 </div>

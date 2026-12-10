@@ -5,24 +5,32 @@
 
 @section('content')
 <main>
-    <section class="page-hero-modern">
-        <div class="container">
-            <x-breadcrumb :items="[['label' => 'About Us']]" />
-            <span class="eyebrow-pill">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                About Us
-            </span>
-            <h1>Meet MEGHA ELECTRONICS</h1>
-            <p>Innovating Technologies for a Better Tomorrow — delivering electronic security, workforce management, and ELV infrastructure solutions.</p>
-        </div>
-    </section>
+    <x-page-hero
+        variant="navy"
+        image="images/hero-showcase.jpg"
+        eyebrow="About Megha Electronics"
+        title="Meet MEGHA ELECTRONICS"
+        subtitle="Innovating Technologies for a Better Tomorrow — delivering electronic security, biometric attendance, IT integration, and ELV infrastructure solutions."
+        :breadcrumbs="[['label' => 'About Us']]"
+    >
+        <a href="{{ route('services') }}" class="btn btn-brand">
+            Explore Our Services &rarr;
+        </a>
+        <a href="{{ route('contact') }}" class="btn btn-hero-ghost">
+            Book a Consultation
+        </a>
+    </x-page-hero>
 
-    <section class="section-space bg-surface">
+    <!-- WHO WE ARE (BLUE GRADIENT BAND) -->
+    <section class="section-space band-gradient-blue">
         <div class="container">
             <div class="row align-items-center g-5">
-                <div class="col-lg-6" data-reveal>
-                    <span class="eyebrow">Who We Are</span>
-                    <h2 class="display-6 fw-bold text-navy mt-2 mb-3">
+                <div class="col-lg-6" data-reveal="left">
+                    <span class="eyebrow-pill mb-3">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        Who We Are
+                    </span>
+                    <h2 class="display-6 fw-bold text-navy mt-1 mb-3">
                         IT, Security &amp; Integrated Technology Solutions
                     </h2>
                     <p class="text-secondary lh-lg">
@@ -36,19 +44,19 @@
                     </p>
                     <div class="d-flex flex-wrap gap-3">
                         <a href="{{ route('services') }}" class="btn btn-brand">
-                            Explore Our Services &rarr;
+                            View All {{ count(config('megha.services', [])) }} Solutions &rarr;
                         </a>
-                        <a href="{{ route('contact') }}" class="btn btn-outline-brand">
-                            Book a Consultation
+                        <a href="{{ route('products.index') }}" class="btn btn-outline-brand">
+                            Browse Products
                         </a>
                     </div>
                 </div>
 
-                <div class="col-lg-6" data-reveal>
+                <div class="col-lg-6" data-reveal="right">
                     <div class="about-media-frame">
-                        @if (file_exists(public_path('images/hero-showcase.jpg')))
-                            <img src="{{ asset('images/hero-showcase.jpg') }}"
-                                 alt="Megha Electronics smart security and building infrastructure"
+                        @if (file_exists(public_path('images/biometric-solution.jpg')))
+                            <img src="{{ asset('images/biometric-solution.jpg') }}"
+                                 alt="Megha Electronics smart security and biometric technology"
                                  loading="lazy">
                         @else
                             <div class="intro-mark rounded-4">
@@ -61,30 +69,42 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="row g-4 mt-5">
-                <div class="col-md-6" data-reveal>
-                    <article class="pillar-card">
-                        <div class="icon-tile" aria-hidden="true">
+    <!-- MISSION & VISION (DEEP NAVY SHOWCASE BAND) -->
+    <section class="section-space band-deep-navy">
+        <div class="container position-relative" style="z-index: 2;">
+            <x-section-heading
+                eyebrow="Purpose &amp; Direction"
+                title="Our Mission &amp; Vision"
+                description="Guiding principles behind every security, attendance, and low-voltage system we design and support."
+                align="center"
+            />
+
+            <div class="row g-4">
+                <div class="col-md-6" data-reveal="up">
+                    <article class="band-glass-card h-100">
+                        <div class="icon-tile mb-3" aria-hidden="true">
                             <x-service-icon name="elv-solutions" />
                         </div>
-                        <span class="eyebrow">Our Mission</span>
-                        <h3 class="mt-2">Purposeful Technology Delivery</h3>
-                        <p class="mt-2">
-                            {{ $settings['mission'] ?? 'Mission statement to be provided by Megha Electronics.' }}
+                        <span class="eyebrow d-block mb-2">Our Mission</span>
+                        <h3 class="h4 fw-bold mb-3">Purposeful Technology Delivery</h3>
+                        <p class="mb-0">
+                            {{ $settings['mission'] ?? 'Mission statement to be provided by Megha Electronics. Focused on practical electronic security, workforce management, and reliable infrastructure support.' }}
                         </p>
                     </article>
                 </div>
 
-                <div class="col-md-6" data-reveal>
-                    <article class="pillar-card">
-                        <div class="icon-tile" aria-hidden="true">
+                <div class="col-md-6" data-reveal="up">
+                    <article class="band-glass-card h-100">
+                        <div class="icon-tile mb-3" aria-hidden="true">
                             <x-service-icon name="multi-location-attendance" />
                         </div>
-                        <span class="eyebrow">Our Vision</span>
-                        <h3 class="mt-2">Forward-Looking Infrastructure</h3>
-                        <p class="mt-2">
-                            {{ $settings['vision'] ?? 'Vision statement to be provided by Megha Electronics.' }}
+                        <span class="eyebrow d-block mb-2">Our Vision</span>
+                        <h3 class="h4 fw-bold mb-3">Forward-Looking Infrastructure</h3>
+                        <p class="mb-0">
+                            {{ $settings['vision'] ?? 'Vision statement to be provided by Megha Electronics. Innovating technologies for a better tomorrow across workplaces and communities.' }}
                         </p>
                     </article>
                 </div>
@@ -92,7 +112,8 @@
         </div>
     </section>
 
-    <section class="section-space soft-band">
+    <!-- CORE SOLUTION DOMAINS (SOFT TECH MESH BAND) -->
+    <section class="section-space band-soft-mesh">
         <div class="container">
             <x-section-heading
                 eyebrow="Areas of Expertise"
@@ -134,7 +155,8 @@
         </div>
     </section>
 
-    <section class="section-space bg-surface">
+    <!-- SERVICE DELIVERY LIFECYCLE (CYAN GRADIENT BAND) -->
+    <section class="section-space band-gradient-cyan">
         <div class="container">
             <x-section-heading
                 eyebrow="How We Deliver"
@@ -145,7 +167,7 @@
 
             <div class="workflow-grid">
                 @foreach (config('megha.lifecycle_stages', []) as $stage)
-                    <article class="workflow-step-card" data-reveal>
+                    <article class="workflow-step-card" data-reveal="zoom">
                         <div class="workflow-step-badge">{{ $stage['step'] }}</div>
                         <h3>{{ $stage['title'] }}</h3>
                         <p>{{ $stage['description'] }}</p>
@@ -155,9 +177,10 @@
         </div>
     </section>
 
-    <section class="section-space soft-band">
+    <!-- CTA BAND -->
+    <section class="section-space bg-surface">
         <div class="container">
-            <div class="cta-band d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4" data-reveal>
+            <div class="cta-band d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4" data-reveal="zoom">
                 <div>
                     <span class="eyebrow text-info">CONNECT WITH US</span>
                     <h2 class="h2 fw-bold mb-2 mt-2 text-white">Let’s discuss your requirements</h2>

@@ -10,41 +10,21 @@
 
 <main>
     <!-- SERVICES HERO -->
-    <section class="services-hero">
-        <div class="container position-relative">
-            <nav aria-label="Breadcrumb" class="mb-3">
-                <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a class="text-white-50" href="{{ route('home') }}">Home</a></li>
-                    <li class="breadcrumb-item active text-white" aria-current="page">Our Services</li>
-                </ol>
-            </nav>
-
-            <span class="hero-eyebrow mb-3">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                OUR EXPERTISE
-            </span>
-
-            <h1>Smart Solutions.<br><span>Safer Tomorrow.</span></h1>
-
-            <p class="mt-3">
-                Discover intelligent electronics, security, and automation
-                solutions designed to support modern businesses,
-                institutions, and residential environments.
-            </p>
-
-            <div class="d-flex flex-wrap gap-3 mt-4">
-                <a href="{{ route('contact') }}" class="btn btn-brand">
-                    Discuss Your Requirements &rarr;
-                </a>
-                <a href="{{ route('services.biometric') }}" class="btn btn-hero-ghost">
-                    Biometric Attendance Spotlight
-                </a>
-            </div>
-
-            <div class="services-hero-orb orb-one" aria-hidden="true"></div>
-            <div class="services-hero-orb orb-two" aria-hidden="true"></div>
-        </div>
-    </section>
+    <x-page-hero
+        variant="ocean"
+        image="images/slide-cctv.jpg"
+        eyebrow="Our Expertise"
+        title="Smart Solutions. Safer Tomorrow."
+        subtitle="Discover intelligent electronics, security, IT integration, and automation solutions designed to support modern businesses, institutions, and residential environments."
+        :breadcrumbs="[['label' => 'Our Services']]"
+    >
+        <a href="{{ route('contact') }}" class="btn btn-brand">
+            Discuss Your Requirements &rarr;
+        </a>
+        <a href="{{ route('services.biometric') }}" class="btn btn-hero-ghost">
+            Biometric Attendance Spotlight
+        </a>
+    </x-page-hero>
 
     <!-- QUICK JUMP BAR -->
     <div class="service-quick-jump">
@@ -58,7 +38,7 @@
     </div>
 
     <!-- OVERVIEW GRID -->
-    <section class="section-space soft-band">
+    <section class="section-space band-soft-mesh">
         <div class="container">
             <x-section-heading
                 eyebrow="What We Offer"
@@ -70,7 +50,7 @@
             <div class="row g-4">
                 @foreach ($serviceItems as $index => $service)
                     <div class="col-md-6 col-lg-4" data-reveal>
-                        <x-service-card :service="$service" :index="$index" :href="'#'.$service['id']" />
+                        <x-service-card :service="$service" :index="$index" />
                     </div>
                 @endforeach
 
@@ -87,11 +67,18 @@
 
     <!-- DETAILED SERVICE SECTIONS -->
     @foreach ($serviceItems as $index => $service)
-        <section class="service-detail-section {{ $index % 2 === 1 ? 'soft-band' : 'bg-surface' }}"
+        @php
+            $bandClass = match ($index % 3) {
+                0 => 'bg-surface',
+                1 => 'band-gradient-blue',
+                default => 'band-gradient-cyan',
+            };
+        @endphp
+        <section class="service-detail-section {{ $bandClass }}"
                  id="{{ $service['id'] }}">
             <div class="container section-space">
                 <div class="row align-items-center g-5">
-                    <div class="col-lg-5" data-reveal>
+                    <div class="col-lg-5" data-reveal="left">
                         <span class="eyebrow">
                             {{ $service['category_label'] ?? 'OUR SOLUTIONS' }} / {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                         </span>
@@ -121,7 +108,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-7" data-reveal>
+                    <div class="col-lg-7" data-reveal="right">
                         <div class="service-features-panel">
                             <span class="eyebrow">KEY CAPABILITIES</span>
 
@@ -154,8 +141,8 @@
     @endforeach
 
     <!-- LIFECYCLE DELIVERY -->
-    <section class="section-space soft-band">
-        <div class="container">
+    <section class="section-space band-deep-navy">
+        <div class="container position-relative" style="z-index: 2;">
             <x-section-heading
                 eyebrow="Service Delivery"
                 title="Consultancy, Installation, Integration &amp; Maintenance"
@@ -165,10 +152,10 @@
 
             <div class="workflow-grid">
                 @foreach (config('megha.lifecycle_stages', []) as $stage)
-                    <article class="workflow-step-card" data-reveal>
+                    <article class="band-glass-card text-center" data-reveal="zoom">
                         <div class="workflow-step-badge">{{ $stage['step'] }}</div>
-                        <h3>{{ $stage['title'] }}</h3>
-                        <p>{{ $stage['description'] }}</p>
+                        <h3 class="h5 fw-bold mb-2">{{ $stage['title'] }}</h3>
+                        <p class="small mb-0">{{ $stage['description'] }}</p>
                     </article>
                 @endforeach
             </div>
@@ -178,7 +165,7 @@
     <!-- FINAL CTA -->
     <section class="section-space bg-surface">
         <div class="container">
-            <div class="cta-band text-center" data-reveal>
+            <div class="cta-band text-center" data-reveal="zoom">
                 <span class="eyebrow text-info">LET'S CONNECT</span>
 
                 <h2 class="display-6 fw-bold mt-3 text-white">

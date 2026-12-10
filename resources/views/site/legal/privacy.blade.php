@@ -5,21 +5,17 @@
 
 @section('content')
 <main>
-    <section class="page-hero-modern">
-        <div class="container">
-            <x-breadcrumb :items="[['label' => 'Privacy Policy']]" />
-            <span class="eyebrow-pill">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                Legal
-            </span>
-            <h1>Privacy Policy</h1>
-            <p>Review how information submitted through this website is handled.</p>
-        </div>
-    </section>
+    <x-page-hero
+        variant="aurora"
+        eyebrow="Legal"
+        title="Privacy Policy"
+        subtitle="Review how information submitted through this website is handled."
+        :breadcrumbs="[['label' => 'Privacy Policy']]"
+    />
 
-    <section class="section-space bg-surface">
+    <section class="section-space band-soft-mesh">
         <div class="container">
-            <div class="contact-card legal-copy mx-auto">
+            <div class="contact-card legal-copy mx-auto" data-reveal>
                 <div class="alert alert-info border-0 rounded-3 mb-4">
                     <strong>Implementation note:</strong> This policy is a draft template. The company must review and update it with its legal entity details, retention practices, applicable jurisdiction and actual privacy processes before publication.
                 </div>

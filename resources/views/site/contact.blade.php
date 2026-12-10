@@ -18,22 +18,19 @@
 @endphp
 
 <main>
-    <section class="page-hero-modern">
-        <div class="container">
-            <x-breadcrumb :items="[['label' => 'Contact Us']]" />
-            <span class="eyebrow-pill">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                Book a Service &amp; Enquiries
-            </span>
-            <h1>Let’s start a conversation</h1>
-            <p>Tell us what solution or product you are looking for and the Megha Electronics team will review your enquiry and get back to you.</p>
-        </div>
-    </section>
+    <x-page-hero
+        variant="navy"
+        image="images/biometric-solution.jpg"
+        eyebrow="Book a Service &amp; Enquiries"
+        title="Let’s start a conversation"
+        subtitle="Tell us what solution or product you are looking for and the Megha Electronics team will review your enquiry and get back to you."
+        :breadcrumbs="[['label' => 'Contact Us']]"
+    />
 
-    <section class="section-space bg-surface">
+    <section class="section-space band-gradient-blue">
         <div class="container">
             <div class="row g-5">
-                <div class="col-lg-7" data-reveal>
+                <div class="col-lg-7" data-reveal="left">
                     <div class="contact-card">
                         <span class="eyebrow">SERVICE REQUEST &amp; ENQUIRY</span>
                         <h2 class="h3 fw-bold text-navy mt-2 mb-1">Send an enquiry</h2>
@@ -142,7 +139,7 @@
                     </div>
                 </div>
 
-                <aside class="col-lg-5" data-reveal>
+                <aside class="col-lg-5" data-reveal="right">
                     <span class="eyebrow">DIRECT CHANNELS</span>
                     <h2 class="h3 fw-bold text-navy mt-2 mb-2">Contact information</h2>
                     <p class="text-secondary mb-4">Company contact details are displayed below as configured by an administrator.</p>
@@ -225,6 +222,27 @@
                         </div>
                     </div>
                 </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-space band-deep-navy">
+        <div class="container position-relative" style="z-index: 2;">
+            <x-section-heading
+                eyebrow="What Happens Next"
+                title="Our Consultation &amp; Booking Workflow"
+                description="Every service request is reviewed carefully so we can recommend the right electronics or security configuration."
+                align="center"
+            />
+
+            <div class="workflow-grid">
+                @foreach (config('megha.workflow_steps', []) as $step)
+                    <article class="band-glass-card text-center" data-reveal="zoom">
+                        <div class="workflow-step-badge">{{ $step['step'] }}</div>
+                        <h3 class="h5 fw-bold mb-2">{{ $step['title'] }}</h3>
+                        <p class="small mb-0">{{ $step['description'] }}</p>
+                    </article>
+                @endforeach
             </div>
         </div>
     </section>

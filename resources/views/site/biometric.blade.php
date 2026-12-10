@@ -8,8 +8,13 @@
 
     <!-- HERO SECTION -->
     <section class="biometric-hero">
-        <div class="container">
-            <nav aria-label="Breadcrumb" class="mb-3">
+        @if (file_exists(public_path('images/biometric-solution.jpg')))
+            <img class="page-hero-bg-img" src="{{ asset('images/biometric-solution.jpg') }}" alt="" aria-hidden="true" fetchpriority="high">
+        @endif
+        <div class="page-hero-scrim" aria-hidden="true"></div>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container position-relative" style="z-index: 2;">
+            <nav aria-label="Breadcrumb" class="mb-3 hero-anim hero-anim--1">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a class="text-white-50" href="{{ route('home') }}">Home</a></li>
                     <li class="breadcrumb-item"><a class="text-white-50" href="{{ route('services') }}">Our Services</a></li>
@@ -19,21 +24,23 @@
 
             <div class="row align-items-center g-5">
                 <div class="col-lg-7">
-                    <span class="hero-eyebrow">
-                        <span class="eyebrow-dot" aria-hidden="true"></span>
-                        SMART WORKFORCE SOLUTIONS
-                    </span>
+                    <div class="hero-anim hero-anim--1">
+                        <span class="hero-eyebrow">
+                            <span class="eyebrow-dot" aria-hidden="true"></span>
+                            SMART WORKFORCE SOLUTIONS
+                        </span>
+                    </div>
 
-                    <h1>
+                    <h1 class="hero-anim hero-anim--2">
                         Biometric Time
                         <span>&amp; Attendance</span>
                     </h1>
 
-                    <p>
+                    <p class="hero-anim hero-anim--3">
                         Simplify employee attendance management with biometric time tracking, leave monitoring, and automated reporting solutions for your organization.
                     </p>
 
-                    <div class="d-flex flex-wrap gap-3 mt-4">
+                    <div class="d-flex flex-wrap gap-3 mt-4 hero-anim hero-anim--4">
                         <a href="{{ route('contact', ['interest' => 'Biometric Time & Attendance']) }}"
                            class="btn btn-brand">
                             Request a Quote &rarr;
@@ -71,10 +78,10 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="section-space bg-surface" id="biometric-details">
+    <section class="section-space band-gradient-blue" id="biometric-details">
         <div class="container">
             <div class="row align-items-center g-5">
-                <div class="col-lg-6" data-reveal>
+                <div class="col-lg-6" data-reveal="left">
                     <span class="eyebrow">ABOUT THE SOLUTION</span>
 
                     <h2 class="display-6 fw-bold text-navy mt-2">
@@ -95,7 +102,7 @@
                     </a>
                 </div>
 
-                <div class="col-lg-6" data-reveal>
+                <div class="col-lg-6" data-reveal="right">
                     <div class="biometric-info-panel">
                         <div class="biometric-info-icon" aria-hidden="true">
                             <x-service-icon name="biometric-time-attendance" />
@@ -111,7 +118,7 @@
     </section>
 
     <!-- FEATURES -->
-    <section class="section-space soft-band">
+    <section class="section-space band-soft-mesh">
         <div class="container">
             <x-section-heading
                 eyebrow="Solution Capabilities"
@@ -215,7 +222,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="section-space soft-band">
+    <section class="section-space band-gradient-cyan">
         <div class="container text-center">
             <span class="eyebrow">GET IN TOUCH</span>
 

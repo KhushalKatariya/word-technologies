@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-bs-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,9 +23,7 @@
         (function () {
             try {
                 var saved = localStorage.getItem('megha-theme');
-                var theme = (saved === 'dark' || saved === 'light')
-                    ? saved
-                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                var theme = saved === 'dark' ? 'dark' : 'light';
                 document.documentElement.setAttribute('data-theme', theme);
                 document.documentElement.setAttribute('data-bs-theme', theme);
             } catch (e) {}
@@ -159,9 +157,9 @@
                        href="{{ route('contact') }}">Contact Us</a>
                 </li>
 
-                <li class="nav-item d-none d-lg-flex align-items-center ms-lg-1">
+                <!-- <li class="nav-item d-none d-lg-flex align-items-center ms-lg-1">
                     <x-theme-toggle />
-                </li>
+                </li> -->
 
                 <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
                     <a class="btn btn-brand w-100 w-lg-auto" href="{{ route('contact') }}">

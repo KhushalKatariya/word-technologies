@@ -5,30 +5,28 @@
 
 @section('content')
 <main>
-    <section class="page-hero-modern">
-        <div class="container">
-            <x-breadcrumb :items="[
-                ['label' => 'Products', 'url' => route('products.index')],
-                ['label' => $product->name],
-            ]" />
+    <x-page-hero
+        variant="navy"
+        :eyebrow="$product->category?->name ?: 'Product'"
+        :title="$product->name"
+        :subtitle="$product->summary"
+        :breadcrumbs="[
+            ['label' => 'Products', 'url' => route('products.index')],
+            ['label' => $product->name],
+        ]"
+    >
+        <a class="btn btn-brand" href="{{ route('contact', ['interest' => $product->name]) }}">
+            Enquire About This Product &rarr;
+        </a>
+        <a class="btn btn-hero-ghost" href="{{ route('products.index') }}">
+            &larr; All Products
+        </a>
+    </x-page-hero>
 
-            <span class="eyebrow-pill">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                {{ $product->category?->name ?: 'Product' }}
-            </span>
-
-            <h1>{{ $product->name }}</h1>
-
-            @if ($product->summary)
-                <p>{{ $product->summary }}</p>
-            @endif
-        </div>
-    </section>
-
-    <section class="section-space bg-surface">
+    <section class="section-space band-gradient-blue">
         <div class="container">
             <div class="row g-5 align-items-start">
-                <div class="col-lg-6" data-reveal>
+                <div class="col-lg-6" data-reveal="left">
                     <div class="contact-card p-3">
                         @if ($product->image_path)
                             <img class="w-100 rounded-3"
@@ -47,9 +45,9 @@
                     </div>
                 </div>
 
-                <div class="col-lg-6" data-reveal>
+                <div class="col-lg-6" data-reveal="right">
                     @if ($product->description)
-                        <div class="text-secondary lh-lg mb-4">
+                        <div class="contact-card mb-4 text-secondary lh-lg">
                             {!! nl2br(e($product->description)) !!}
                         </div>
                     @endif

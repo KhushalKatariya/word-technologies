@@ -230,10 +230,11 @@
 
     <!-- FEATURED SOLUTIONS / POPULAR CATEGORIES -->
     <section class="section-space bg-surface">
+    <section class="section-space band-gradient-blue">
         <div class="container">
             <x-section-heading
                 eyebrow="Featured Categories"
-                title="Core Security &amp; Automation Solutions"
+                title="Core Security & Automation Solutions"
                 description="Explore flagship technology categories delivered by Megha Electronics for offices, institutions, and residential premises."
                 align="center"
             />
@@ -270,6 +271,7 @@
 
     <!-- OUR SERVICES SECTION -->
     <section class="section-space soft-band" id="services-directory">
+    <section class="section-space band-soft-mesh" id="services-directory">
         <div class="container">
             <x-section-heading
                 eyebrow="Our Expertise"
@@ -370,6 +372,8 @@
     <!-- HOW IT WORKS -->
     <section class="section-space soft-band">
         <div class="container">
+    <section class="section-space band-deep-navy">
+        <div class="container position-relative" style="z-index: 2;">
             <x-section-heading
                 eyebrow="How It Works"
                 title="Simple Path from Enquiry to Deployment"
@@ -380,9 +384,12 @@
             <div class="workflow-grid">
                 @foreach ($workflowSteps as $step)
                     <article class="workflow-step-card" data-reveal>
+                    <article class="band-glass-card text-center" data-reveal="zoom">
                         <div class="workflow-step-badge">{{ $step['step'] }}</div>
                         <h3>{{ $step['title'] }}</h3>
                         <p>{{ $step['description'] }}</p>
+                        <h3 class="h5 fw-bold mb-2">{{ $step['title'] }}</h3>
+                        <p class="small mb-0">{{ $step['description'] }}</p>
                     </article>
                 @endforeach
             </div>
@@ -397,6 +404,7 @@
 
     <!-- WHY CHOOSE US & PRINCIPLES -->
     <section class="section-space bg-surface">
+    <section class="section-space band-gradient-cyan">
         <div class="container">
             <x-section-heading
                 eyebrow="Why Choose Us"
@@ -423,9 +431,11 @@
 
     <!-- ABOUT PREVIEW BAND -->
     <section class="section-space soft-band">
+    <section class="section-space band-soft-mesh">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6" data-reveal>
+                <div class="col-lg-6" data-reveal="left">
                     <div class="about-media-frame">
                         @if (file_exists(public_path('images/biometric-solution.jpg')))
                             <img src="{{ asset('images/biometric-solution.jpg') }}"
@@ -443,6 +453,7 @@
                 </div>
 
                 <div class="col-lg-6" data-reveal>
+                <div class="col-lg-6" data-reveal="right">
                     <x-section-heading
                         class="mb-4"
                         eyebrow="About Megha Electronics"
@@ -515,6 +526,7 @@
     <!-- GALLERY SECTION (WHEN PUBLISHED IMAGES EXIST) -->
     @if ($gallery->isNotEmpty())
         <section class="section-space soft-band">
+        <section class="section-space band-gradient-blue">
             <div class="container">
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
                     <x-section-heading
@@ -553,6 +565,7 @@
 
     <!-- FAQ ACCORDION SECTION -->
     <section class="section-space {{ $gallery->isNotEmpty() ? 'bg-surface' : 'soft-band' }}">
+    <section class="section-space {{ $gallery->isNotEmpty() ? 'bg-surface' : 'band-soft-mesh' }}">
         <div class="container">
             <x-section-heading
                 eyebrow="Frequently Asked Questions"

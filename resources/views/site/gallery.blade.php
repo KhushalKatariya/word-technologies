@@ -5,19 +5,16 @@
 
 @section('content')
 <main>
-    <section class="page-hero-modern">
-        <div class="container">
-            <x-breadcrumb :items="[['label' => 'Gallery']]" />
-            <span class="eyebrow-pill">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                Gallery
-            </span>
-            <h1>Inside Megha Electronics</h1>
-            <p>Company-provided images, system deployments, and visual updates.</p>
-        </div>
-    </section>
+    <x-page-hero
+        variant="aurora"
+        image="images/slide-cctv.jpg"
+        eyebrow="Gallery"
+        title="Inside Megha Electronics"
+        subtitle="Company-provided images, system deployments, and visual highlights."
+        :breadcrumbs="[['label' => 'Gallery']]"
+    />
 
-    <section class="section-space bg-surface">
+    <section class="section-space band-soft-mesh">
         <div class="container">
             @if ($gallery->isNotEmpty())
                 <div class="row g-4">
@@ -58,7 +55,7 @@
                     </div>
                 @endif
             @else
-                <div class="empty-state-modern" data-reveal>
+                <div class="empty-state-modern" data-reveal="zoom">
                     <div class="empty-state-icon" aria-hidden="true">
                         <x-service-icon name="video-surveillance" />
                     </div>
@@ -66,11 +63,26 @@
                     <p class="mx-auto mb-4" style="max-width:520px">
                         Company images will appear here once added by the Megha Electronics team.
                     </p>
-                    <a href="{{ route('contact') }}" class="btn btn-outline-brand">
+                    <a href="{{ route('contact') }}" class="btn btn-brand">
                         Contact Our Team &rarr;
                     </a>
                 </div>
             @endif
+        </div>
+    </section>
+
+    <section class="section-space band-gradient-cyan">
+        <div class="container">
+            <div class="cta-band d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4" data-reveal="zoom">
+                <div>
+                    <span class="eyebrow text-info">DISCUSS A PROJECT</span>
+                    <h2 class="h2 fw-bold mt-2 mb-2 text-white">Interested in a similar security or ELV setup?</h2>
+                    <p class="mb-0 text-white-50">Connect with our team to explore solutions suited for your site.</p>
+                </div>
+                <a class="btn btn-light rounded-pill px-4 py-3 fw-bold text-dark flex-shrink-0" href="{{ route('contact') }}">
+                    Book a Service &rarr;
+                </a>
+            </div>
         </div>
     </section>
 </main>

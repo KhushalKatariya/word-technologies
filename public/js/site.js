@@ -34,16 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-            try {
-                if (!localStorage.getItem('megha-theme')) {
-                    applyTheme(event.matches ? 'dark' : 'light', false);
-                }
-            } catch (e) {}
-        });
-    }
-
     // Sticky header elevation & Scroll-to-Top button visibility
     const siteHeader = document.querySelector('.site-header');
     const scrollToTopBtn = document.getElementById('scrollToTopBtn');
@@ -88,9 +78,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Scroll reveal animation
+    // Scroll reveal animation with automatic sibling stagger
     const revealElements = document.querySelectorAll('[data-reveal]');
     if (revealElements.length > 0) {
+        if (!reducedMotion) {
+            const parentBuckets = new Map();
+            revealElements.forEach((element) => {
+                const container = element.parentElement || document.body;
+                const count = parentBuckets.get(container) || 0;
+                const delayMs = Math.min(count * 75, 300);
+                if (delayMs > 0) {
+                    element.style.transitionDelay = `${delayMs}ms`;
+                }
+                parentBuckets.set(container, count + 1);
+            });
+        }
+
         if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach((entry) => {

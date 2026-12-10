@@ -6,14 +6,29 @@
 @section('content')
 @php
     $lifecycleStages = config('megha.lifecycle_stages', []);
-    $hasCustomPhoto = !empty($service['image_path']) || (!empty($service['image']) && file_exists(public_path($service['image'])));
+    $categoryHeroImage = match ($service['category'] ?? '') {
+        'workforce' => 'images/biometric-solution.jpg',
+        'security' => 'images/slide-cctv.jpg',
+        default => 'images/hero-showcase.jpg',
+    };
 @endphp
 
 <main>
     <!-- SERVICE HERO -->
     <section class="services-hero">
-        <div class="container position-relative">
-            <nav aria-label="Breadcrumb" class="mb-3">
+        @if (!empty($service['image_path']))
+            <img class="page-hero-bg-img" src="{{ asset('storage/'.$service['image_path']) }}" alt="" aria-hidden="true" fetchpriority="high">
+        @elseif (!empty($service['image']) && file_exists(public_path($service['image'])))
+            <img class="page-hero-bg-img" src="{{ asset($service['image']) }}" alt="" aria-hidden="true" fetchpriority="high">
+        @elseif (file_exists(public_path($categoryHeroImage)))
+            <img class="page-hero-bg-img" src="{{ asset($categoryHeroImage) }}" alt="" aria-hidden="true" fetchpriority="high">
+        @endif
+
+        <div class="page-hero-scrim" aria-hidden="true"></div>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+
+        <div class="container position-relative" style="z-index: 2;">
+            <nav aria-label="Breadcrumb" class="mb-3 hero-anim hero-anim--1">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a class="text-white-50" href="{{ route('home') }}">Home</a></li>
                     <li class="breadcrumb-item"><a class="text-white-50" href="{{ route('services') }}">Our Services</a></li>
@@ -23,18 +38,20 @@
 
             <div class="row align-items-center g-5">
                 <div class="col-lg-7">
-                    <span class="hero-eyebrow mb-3">
-                        <span class="eyebrow-dot" aria-hidden="true"></span>
-                        {{ $service['category_label'] ?? 'OUR SOLUTIONS' }}
-                    </span>
+                    <div class="hero-anim hero-anim--1">
+                        <span class="hero-eyebrow mb-3">
+                            <span class="eyebrow-dot" aria-hidden="true"></span>
+                            {{ $service['category_label'] ?? 'OUR SOLUTIONS' }}
+                        </span>
+                    </div>
 
-                    <h1>{{ $service['name'] }}</h1>
+                    <h1 class="hero-anim hero-anim--2">{{ $service['name'] }}</h1>
 
                     @if (!empty($service['summary']))
-                        <p class="mt-3">{{ $service['summary'] }}</p>
+                        <p class="mt-3 hero-anim hero-anim--3">{{ $service['summary'] }}</p>
                     @endif
 
-                    <div class="d-flex flex-wrap gap-3 mt-4">
+                    <div class="d-flex flex-wrap gap-3 mt-4 hero-anim hero-anim--4">
                         <a href="{{ route('contact', ['interest' => $service['name']]) }}" class="btn btn-brand">
                             Request a Quote &rarr;
                         </a>
@@ -44,7 +61,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-5">
+                <div class="col-lg-5 hero-anim hero-anim--3">
                     @if (!empty($service['image_path']))
                         <div class="hero-showcase-card">
                             <div class="hero-showcase-media">
@@ -76,11 +93,14 @@
     </section>
 
     <!-- SOLUTION OVERVIEW & CAPABILITIES -->
-    <section class="section-space bg-surface">
+    <section class="section-space band-gradient-blue">
         <div class="container">
             <div class="row g-5 align-items-start">
-                <div class="col-lg-6" data-reveal>
-                    <span class="eyebrow">SOLUTION OVERVIEW</span>
+                <div class="col-lg-6" data-reveal="left">
+                    <span class="eyebrow-pill mb-2">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        Solution Overview
+                    </span>
                     <h2 class="display-6 fw-bold text-navy mt-2 mb-3">
                         About {{ $service['name'] }}
                     </h2>
@@ -103,7 +123,7 @@
                     @endif
                 </div>
 
-                <div class="col-lg-6" data-reveal>
+                <div class="col-lg-6" data-reveal="right">
                     <div class="service-features-panel">
                         <span class="eyebrow">KEY CAPABILITIES</span>
                         <h3 class="h4 fw-bold text-navy mt-2 mb-4">
@@ -146,8 +166,8 @@
     </section>
 
     <!-- CONSULTANCY, INSTALLATION, INTEGRATION & MAINTENANCE -->
-    <section class="section-space soft-band">
-        <div class="container">
+    <section class="section-space band-deep-navy">
+        <div class="container position-relative" style="z-index: 2;">
             <x-section-heading
                 eyebrow="Service Lifecycle"
                 title="Consultancy, Installation, Integration &amp; Maintenance"
@@ -157,10 +177,10 @@
 
             <div class="workflow-grid">
                 @foreach ($lifecycleStages as $stage)
-                    <article class="workflow-step-card" data-reveal>
+                    <article class="band-glass-card text-center" data-reveal="zoom">
                         <div class="workflow-step-badge">{{ $stage['step'] }}</div>
-                        <h3>{{ $stage['title'] }}</h3>
-                        <p>{{ $stage['description'] }}</p>
+                        <h3 class="h5 fw-bold mb-2">{{ $stage['title'] }}</h3>
+                        <p class="small mb-0">{{ $stage['description'] }}</p>
                     </article>
                 @endforeach
             </div>
@@ -169,7 +189,7 @@
 
     <!-- RELATED SERVICES -->
     @if (!empty($relatedServices) && $relatedServices->isNotEmpty())
-        <section class="section-space bg-surface">
+        <section class="section-space band-soft-mesh">
             <div class="container">
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
                     <x-section-heading
@@ -195,9 +215,9 @@
     @endif
 
     <!-- FINAL CTA -->
-    <section class="section-space soft-band">
+    <section class="section-space bg-surface">
         <div class="container">
-            <div class="cta-band text-center" data-reveal>
+            <div class="cta-band text-center" data-reveal="zoom">
                 <span class="eyebrow text-info">BOOK A CONSULTATION</span>
                 <h2 class="display-6 fw-bold mt-3 text-white">
                     Ready to discuss {{ $service['name'] }}?

@@ -18,35 +18,56 @@
 </div>
 
 <div class="row g-4 mb-4">
-    <div class="col-sm-4">
+    <div class="col-sm-4" data-reveal>
         <div class="admin-stat">
-            <span class="eyebrow">Catalog</span>
-            <span class="d-block text-secondary small mt-1">Total Products</span>
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <span class="eyebrow">Catalog</span>
+                    <span class="d-block text-secondary small mt-1">Total Products</span>
+                </div>
+                <span class="icon-tile mb-0" style="width:42px;height:42px;" aria-hidden="true">
+                    <x-service-icon name="elv-solutions" />
+                </span>
+            </div>
             <strong>{{ $productCount }}</strong>
             <a class="service-read-more" href="{{ route('admin.products.index') }}">Manage products &rarr;</a>
         </div>
     </div>
 
-    <div class="col-sm-4">
+    <div class="col-sm-4" data-reveal>
         <div class="admin-stat">
-            <span class="eyebrow">Offerings</span>
-            <span class="d-block text-secondary small mt-1">Published / Draft Services</span>
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <span class="eyebrow">Offerings</span>
+                    <span class="d-block text-secondary small mt-1">Published / Draft Services</span>
+                </div>
+                <span class="icon-tile mb-0" style="width:42px;height:42px;" aria-hidden="true">
+                    <x-service-icon name="it-security-solutions" />
+                </span>
+            </div>
             <strong>{{ $serviceCount }}</strong>
             <a class="service-read-more" href="{{ route('admin.services.index') }}">Manage services &rarr;</a>
         </div>
     </div>
 
-    <div class="col-sm-4">
+    <div class="col-sm-4" data-reveal>
         <div class="admin-stat">
-            <span class="eyebrow">Inbox</span>
-            <span class="d-block text-secondary small mt-1">New Enquiries</span>
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <span class="eyebrow">Inbox</span>
+                    <span class="d-block text-secondary small mt-1">New Enquiries</span>
+                </div>
+                <span class="icon-tile mb-0" style="width:42px;height:42px;" aria-hidden="true">
+                    <x-service-icon name="epabx-system" />
+                </span>
+            </div>
             <strong>{{ $newEnquiries }}</strong>
             <a class="service-read-more" href="{{ route('admin.enquiries.index') }}">View enquiries &rarr;</a>
         </div>
     </div>
 </div>
 
-<section class="admin-panel">
+<section class="admin-panel" data-reveal>
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="h5 fw-bold text-navy mb-0">Recent enquiries</h2>
         <a class="small fw-bold" href="{{ route('admin.enquiries.index') }}">All enquiries &rarr;</a>
