@@ -8,7 +8,7 @@
     <x-page-hero
         variant="aurora"
         eyebrow="Legal"
-        title="Terms &amp; Conditions"
+        title="Terms & Conditions"
         subtitle="Terms for using the Megha Electronics website."
         :breadcrumbs="[['label' => 'Terms & Conditions']]"
     />

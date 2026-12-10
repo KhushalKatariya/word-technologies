@@ -170,7 +170,7 @@
         <div class="container position-relative" style="z-index: 2;">
             <x-section-heading
                 eyebrow="Service Lifecycle"
-                title="Consultancy, Installation, Integration &amp; Maintenance"
+                title="Consultancy, Installation, Integration & Maintenance"
                 description="Every deployment is supported across four structured stages to match your site and operational requirements."
                 align="center"
             />

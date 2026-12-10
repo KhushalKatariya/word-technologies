@@ -76,8 +76,8 @@
     <section class="section-space band-deep-navy">
         <div class="container position-relative" style="z-index: 2;">
             <x-section-heading
-                eyebrow="Purpose &amp; Direction"
-                title="Our Mission &amp; Vision"
+                eyebrow="Purpose & Direction"
+                title="Our Mission & Vision"
                 description="Guiding principles behind every security, attendance, and low-voltage system we design and support."
                 align="center"
             />
@@ -160,7 +160,7 @@
         <div class="container">
             <x-section-heading
                 eyebrow="How We Deliver"
-                title="Consultancy, Installation, Integration &amp; Maintenance"
+                title="Consultancy, Installation, Integration & Maintenance"
                 description="End-to-end delivery structured around your site specifications and long-term operational reliability."
                 align="center"
             />

@@ -23,10 +23,12 @@ class WebsiteTest extends TestCase
             ->assertSee('Product information coming soon')
             ->assertSee('heroBannerSlider', false)
             ->assertSee('scrollToTopBtn', false)
-            ->assertSee('data-theme-toggle', false);
+            ->assertDontSee('&amp;amp;', false);
 
         foreach (['about', 'products.index', 'services', 'services.biometric', 'gallery', 'contact', 'privacy', 'terms', 'admin.login'] as $name) {
-            $this->get(route($name))->assertOk();
+            $this->get(route($name))
+                ->assertOk()
+                ->assertDontSee('&amp;amp;', false);
         }
 
         foreach (array_keys(collect(config('megha.services'))->keyBy('id')->all()) as $serviceSlug) {

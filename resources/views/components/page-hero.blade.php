@@ -10,6 +10,9 @@
 @php
     $isDarkHero = in_array($variant, ['navy', 'ocean'], true);
     $heroImageExists = !empty($image) && file_exists(public_path($image));
+    $decodeText = static fn (?string $value): string => $value === null
+        ? ''
+        : html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 @endphp
 
 <section {{ $attributes->merge(['class' => 'page-hero-enhanced page-hero-enhanced--'.$variant]) }}>
@@ -36,11 +39,11 @@
                     @foreach ($breadcrumbs as $item)
                         @if (!empty($item['url']) && !$loop->last)
                             <li class="breadcrumb-item">
-                                <a class="{{ $isDarkHero ? 'text-white-50' : '' }}" href="{{ $item['url'] }}">{{ $item['label'] }}</a>
+                                <a class="{{ $isDarkHero ? 'text-white-50' : '' }}" href="{{ $item['url'] }}">{{ $decodeText($item['label']) }}</a>
                             </li>
                         @else
                             <li class="breadcrumb-item active {{ $isDarkHero ? 'text-white' : '' }}" aria-current="page">
-                                {{ $item['label'] }}
+                                {{ $decodeText($item['label']) }}
                             </li>
                         @endif
                     @endforeach
@@ -52,18 +55,18 @@
             <div class="hero-anim hero-anim--1">
                 <span class="{{ $isDarkHero ? 'hero-eyebrow' : 'eyebrow-pill' }}">
                     <span class="eyebrow-dot" aria-hidden="true"></span>
-                    {{ $eyebrow }}
+                    {{ $decodeText($eyebrow) }}
                 </span>
             </div>
         @endif
 
         <h1 class="page-hero-title mt-3 hero-anim hero-anim--2">
-            {{ $title }}
+            {{ $decodeText($title) }}
         </h1>
 
         @if ($subtitle)
             <p class="page-hero-subtitle mt-3 mb-0 hero-anim hero-anim--3">
-                {{ $subtitle }}
+                {{ $decodeText($subtitle) }}
             </p>
         @endif
 

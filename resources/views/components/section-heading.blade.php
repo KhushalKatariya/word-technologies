@@ -5,16 +5,22 @@
     'align' => 'start',
 ])
 
+@php
+    $decodeText = static fn (?string $value): string => $value === null
+        ? ''
+        : html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+@endphp
+
 <div {{ $attributes->merge(['class' => 'section-heading '.($align === 'center' ? 'section-heading--center text-center mx-auto' : '')]) }}>
     @if ($eyebrow)
         <span class="eyebrow-pill">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            {{ $eyebrow }}
+            {{ $decodeText($eyebrow) }}
         </span>
     @endif
-    <h2>{{ $title }}</h2>
+    <h2>{{ $decodeText($title) }}</h2>
     @if ($description)
-        <p>{{ $description }}</p>
+        <p>{{ $decodeText($description) }}</p>
     @endif
     {{ $slot }}
 </div>

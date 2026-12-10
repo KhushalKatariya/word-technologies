@@ -42,7 +42,7 @@
         <div class="container">
             <x-section-heading
                 eyebrow="What We Offer"
-                title="Integrated Technology &amp; Security Solutions"
+                title="Integrated Technology & Security Solutions"
                 description="Explore our full portfolio of electronic security, workforce management, communication, and ELV infrastructure solutions."
                 align="center"
             />
@@ -145,7 +145,7 @@
         <div class="container position-relative" style="z-index: 2;">
             <x-section-heading
                 eyebrow="Service Delivery"
-                title="Consultancy, Installation, Integration &amp; Maintenance"
+                title="Consultancy, Installation, Integration & Maintenance"
                 description="Comprehensive lifecycle support from initial planning and hardware configuration through commissioning and ongoing servicing."
                 align="center"
             />

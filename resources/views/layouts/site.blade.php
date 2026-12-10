@@ -85,7 +85,7 @@
         </a>
 
         <div class="d-flex align-items-center gap-2 d-lg-none">
-            <x-theme-toggle />
+            <!-- <x-theme-toggle /> -->
             <button class="navbar-toggler"
                     type="button"
                     data-bs-toggle="collapse"

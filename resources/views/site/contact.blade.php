@@ -21,7 +21,7 @@
     <x-page-hero
         variant="navy"
         image="images/biometric-solution.jpg"
-        eyebrow="Book a Service &amp; Enquiries"
+        eyebrow="Book a Service & Enquiries"
         title="Let’s start a conversation"
         subtitle="Tell us what solution or product you are looking for and the Megha Electronics team will review your enquiry and get back to you."
         :breadcrumbs="[['label' => 'Contact Us']]"
@@ -230,7 +230,7 @@
         <div class="container position-relative" style="z-index: 2;">
             <x-section-heading
                 eyebrow="What Happens Next"
-                title="Our Consultation &amp; Booking Workflow"
+                title="Our Consultation & Booking Workflow"
                 description="Every service request is reviewed carefully so we can recommend the right electronics or security configuration."
                 align="center"
             />

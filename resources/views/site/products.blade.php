@@ -9,7 +9,7 @@
         variant="ocean"
         image="images/hero-showcase.jpg"
         eyebrow="Product Catalog"
-        title="Electronics &amp; Technology"
+        title="Electronics & Technology"
         subtitle="Explore the products published by MEGHA ELECTRONICS, complete with company-provided product details, features, and technical specifications."
         :breadcrumbs="[['label' => 'Products']]"
     >

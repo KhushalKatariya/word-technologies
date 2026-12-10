@@ -229,7 +229,6 @@
     </section>
 
     <!-- FEATURED SOLUTIONS / POPULAR CATEGORIES -->
-    <section class="section-space bg-surface">
     <section class="section-space band-gradient-blue">
         <div class="container">
             <x-section-heading
@@ -270,12 +269,11 @@
     </section>
 
     <!-- OUR SERVICES SECTION -->
-    <section class="section-space soft-band" id="services-directory">
     <section class="section-space band-soft-mesh" id="services-directory">
         <div class="container">
             <x-section-heading
                 eyebrow="Our Expertise"
-                title="Complete Electronics &amp; Security Services"
+                title="Complete Electronics & Security Services"
                 description="Filter by solution category or explore our full range of electronic security, workforce management, communication, and ELV services."
                 align="center"
             />
@@ -370,8 +368,6 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="section-space soft-band">
-        <div class="container">
     <section class="section-space band-deep-navy">
         <div class="container position-relative" style="z-index: 2;">
             <x-section-heading
@@ -383,11 +379,8 @@
 
             <div class="workflow-grid">
                 @foreach ($workflowSteps as $step)
-                    <article class="workflow-step-card" data-reveal>
                     <article class="band-glass-card text-center" data-reveal="zoom">
                         <div class="workflow-step-badge">{{ $step['step'] }}</div>
-                        <h3>{{ $step['title'] }}</h3>
-                        <p>{{ $step['description'] }}</p>
                         <h3 class="h5 fw-bold mb-2">{{ $step['title'] }}</h3>
                         <p class="small mb-0">{{ $step['description'] }}</p>
                     </article>
@@ -403,7 +396,6 @@
     </section>
 
     <!-- WHY CHOOSE US & PRINCIPLES -->
-    <section class="section-space bg-surface">
     <section class="section-space band-gradient-cyan">
         <div class="container">
             <x-section-heading
@@ -430,11 +422,9 @@
     </section>
 
     <!-- ABOUT PREVIEW BAND -->
-    <section class="section-space soft-band">
     <section class="section-space band-soft-mesh">
         <div class="container">
             <div class="row align-items-center g-5">
-                <div class="col-lg-6" data-reveal>
                 <div class="col-lg-6" data-reveal="left">
                     <div class="about-media-frame">
                         @if (file_exists(public_path('images/biometric-solution.jpg')))
@@ -452,12 +442,11 @@
                     </div>
                 </div>
 
-                <div class="col-lg-6" data-reveal>
                 <div class="col-lg-6" data-reveal="right">
                     <x-section-heading
                         class="mb-4"
                         eyebrow="About Megha Electronics"
-                        title="IT, Security &amp; ELV Solutions Built Around Your Operations."
+                        title="IT, Security & ELV Solutions Built Around Your Operations."
                         :description="$settings['about_intro'] ?? 'Megha Electronics provides IT and security solutions across Biometric Time & Attendance, Access Control, CCTV Surveillance, and Extra Low Voltage (ELV) systems. From consultancy and system integration to installation and maintenance, we configure solutions to match your premises requirements.'"
                     />
 
@@ -493,7 +482,7 @@
         <div class="container">
             <x-section-heading
                 eyebrow="Client Feedback"
-                title="Client Reviews &amp; Project Stories"
+                title="Client Reviews & Project Stories"
                 description="Verified customer feedback and project testimonials will be published here once shared and approved by our clients."
                 align="center"
             />
@@ -525,7 +514,6 @@
 
     <!-- GALLERY SECTION (WHEN PUBLISHED IMAGES EXIST) -->
     @if ($gallery->isNotEmpty())
-        <section class="section-space soft-band">
         <section class="section-space band-gradient-blue">
             <div class="container">
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
@@ -564,7 +552,6 @@
     @endif
 
     <!-- FAQ ACCORDION SECTION -->
-    <section class="section-space {{ $gallery->isNotEmpty() ? 'bg-surface' : 'soft-band' }}">
     <section class="section-space {{ $gallery->isNotEmpty() ? 'bg-surface' : 'band-soft-mesh' }}">
         <div class="container">
             <x-section-heading
