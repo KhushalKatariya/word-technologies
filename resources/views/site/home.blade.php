@@ -238,9 +238,9 @@
                 align="center"
             />
 
-            <div class="row g-4">
+            <div class="row g-4 card-strip-mobile">
                 @foreach ($spotlightItems as $item)
-                    <div class="col-md-6 col-lg-4" data-reveal>
+                    <div class="col-md-4" data-reveal>
                         <article class="spotlight-card h-100 d-flex flex-column">
                             <div class="spotlight-media">
                                 @if (!empty($item['image']) && file_exists(public_path($item['image'])))
@@ -268,51 +268,77 @@
         </div>
     </section>
 
-    <!-- OUR SERVICES SECTION -->
+    <!-- OUR SERVICES SECTION (TWO-ROW INFINITE MARQUEE SLIDER) -->
+    @php
+        $allServices = collect($homeServices)->values();
+
+        if ($services->isNotEmpty()) {
+            $allServices = $allServices->concat($services->values());
+        }
+
+        $indexedServices = $allServices->map(fn ($item, $idx) => [
+            'item' => $item,
+            'index' => $idx,
+        ]);
+
+        $splitPoint = (int) ceil($indexedServices->count() / 2);
+        $topRowServices = $indexedServices->slice(0, $splitPoint)->values();
+        $bottomRowServices = $indexedServices->slice($splitPoint)->values();
+
+        if ($bottomRowServices->isEmpty()) {
+            $bottomRowServices = $topRowServices;
+        }
+    @endphp
+
     <section class="section-space band-soft-mesh" id="services-directory">
         <div class="container">
             <x-section-heading
                 eyebrow="Our Expertise"
                 title="Complete Electronics & Security Services"
-                description="Filter by solution category or explore our full range of electronic security, workforce management, communication, and ELV services."
+                description="Explore our full range of electronic security, workforce management, communication, and ELV solutions."
                 align="center"
             />
 
-            <div class="service-filter-bar" role="group" aria-label="Filter services by category">
-                <button type="button" class="service-filter-btn is-active" data-service-filter="all" aria-pressed="true">
-                    All Solutions ({{ count($homeServices) }})
-                </button>
-                <button type="button" class="service-filter-btn" data-service-filter="security" aria-pressed="false">
-                    Security &amp; Surveillance
-                </button>
-                <button type="button" class="service-filter-btn" data-service-filter="workforce" aria-pressed="false">
-                    Workforce &amp; Attendance
-                </button>
-                <button type="button" class="service-filter-btn" data-service-filter="communication" aria-pressed="false">
-                    Communication &amp; ELV
-                </button>
-                <button type="button" class="service-filter-btn" data-service-filter="it_integration" aria-pressed="false">
-                    IT &amp; Integration
-                </button>
-            </div>
-
-            <div class="row g-4">
-                @foreach ($homeServices as $index => $service)
-                    <div class="col-md-6 col-lg-4"
-                         data-reveal
-                         data-service-item
-                         data-service-category="{{ $service['category'] }}">
-                        <x-service-card :service="$service" :index="$index" />
-                    </div>
-                @endforeach
-
-                @if ($services->isNotEmpty())
-                    @foreach ($services as $dbService)
-                        <div class="col-md-6 col-lg-4" data-reveal>
-                            <x-service-card :service="$dbService" />
+            <div class="services-marquee-stack">
+                <!-- ROW 1: RIGHT TO LEFT -->
+                <div class="services-marquee services-marquee--rtl" role="region" aria-label="Featured electronics and security services row 1">
+                    <div class="services-marquee-track">
+                        <div class="services-marquee-group">
+                            @foreach ($topRowServices as $entry)
+                                <div class="service-marquee-card">
+                                    <x-service-card :service="$entry['item']" :index="$entry['index']" />
+                                </div>
+                            @endforeach
                         </div>
-                    @endforeach
-                @endif
+                        <div class="services-marquee-group services-marquee-group--clone" aria-hidden="true">
+                            @foreach ($topRowServices as $entry)
+                                <div class="service-marquee-card">
+                                    <x-service-card :service="$entry['item']" :index="$entry['index']" :is-duplicate="true" />
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROW 2: LEFT TO RIGHT -->
+                <div class="services-marquee services-marquee--ltr" role="region" aria-label="Additional electronics and security services row 2">
+                    <div class="services-marquee-track">
+                        <div class="services-marquee-group">
+                            @foreach ($bottomRowServices as $entry)
+                                <div class="service-marquee-card">
+                                    <x-service-card :service="$entry['item']" :index="$entry['index']" />
+                                </div>
+                            @endforeach
+                        </div>
+                        <div class="services-marquee-group services-marquee-group--clone" aria-hidden="true">
+                            @foreach ($bottomRowServices as $entry)
+                                <div class="service-marquee-card">
+                                    <x-service-card :service="$entry['item']" :index="$entry['index']" :is-duplicate="true" />
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="text-center mt-5">
@@ -343,9 +369,9 @@
             </div>
 
             @if ($products->isNotEmpty())
-                <div class="row g-4">
+                <div class="row g-4 card-strip-mobile">
                     @foreach ($products as $product)
-                        <div class="col-md-6 col-lg-4" data-reveal>
+                        <div class="col-md-4" data-reveal>
                             <x-product-card :product="$product" />
                         </div>
                     @endforeach
@@ -405,18 +431,36 @@
                 align="center"
             />
 
-            <div class="row g-4">
-                @foreach ($whyChooseItems as $pillar)
-                    <div class="col-md-6 col-lg-4" data-reveal>
-                        <article class="pillar-card">
-                            <div class="icon-tile" aria-hidden="true">
-                                <x-service-icon :name="$pillar['icon']" />
+            <div class="infrastructure-marquee" role="region" aria-label="Why choose Megha Electronics">
+                <div class="infrastructure-marquee-track">
+                    <div class="infrastructure-marquee-group">
+                        @foreach ($whyChooseItems as $pillar)
+                            <div class="infrastructure-marquee-card">
+                                <article class="pillar-card infrastructure-card-inner h-100 w-100 d-flex flex-column">
+                                    <div class="icon-tile infrastructure-card-icon" aria-hidden="true">
+                                        <x-service-icon :name="$pillar['icon']" />
+                                    </div>
+                                    <h3 class="infrastructure-card-title">{{ $pillar['title'] }}</h3>
+                                    <p class="infrastructure-card-description">{{ $pillar['desc'] }}</p>
+                                </article>
                             </div>
-                            <h3>{{ $pillar['title'] }}</h3>
-                            <p>{{ $pillar['desc'] }}</p>
-                        </article>
+                        @endforeach
                     </div>
-                @endforeach
+
+                    <div class="infrastructure-marquee-group infrastructure-marquee-group--clone" aria-hidden="true">
+                        @foreach ($whyChooseItems as $pillar)
+                            <div class="infrastructure-marquee-card">
+                                <article class="pillar-card infrastructure-card-inner h-100 w-100 d-flex flex-column">
+                                    <div class="icon-tile infrastructure-card-icon">
+                                        <x-service-icon :name="$pillar['icon']" />
+                                    </div>
+                                    <h3 class="infrastructure-card-title">{{ $pillar['title'] }}</h3>
+                                    <p class="infrastructure-card-description">{{ $pillar['desc'] }}</p>
+                                </article>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -487,27 +531,54 @@
                 align="center"
             />
 
-            <div class="row g-4">
-                @for ($i = 1; $i <= 3; $i++)
-                    <div class="col-md-4" data-reveal>
-                        <article class="testimonial-placeholder-card">
-                            <div>
-                                <div class="testimonial-quote-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none">
-                                        <path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5m13-7h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                                <h3 class="h6 fw-bold text-navy mb-2">Verified Feedback Slot {{ sprintf('%02d', $i) }}</h3>
-                                <p class="small text-muted mb-0">
-                                    Reserved for authentic customer experiences with Megha Electronics installations and support.
-                                </p>
+            <div class="reviews-marquee" role="region" aria-label="Client feedback slots">
+                <div class="reviews-marquee-track">
+                    <div class="reviews-marquee-group">
+                        @for ($i = 1; $i <= 4; $i++)
+                            <div class="reviews-marquee-card">
+                                <article class="testimonial-placeholder-card reviews-card-inner w-100 h-100">
+                                    <div>
+                                        <div class="testimonial-quote-icon reviews-card-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none">
+                                                <path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5m13-7h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <h3 class="h6 fw-bold text-navy mb-2 reviews-card-title">Verified Feedback Slot {{ sprintf('%02d', $i) }}</h3>
+                                        <p class="small text-muted mb-0 reviews-card-description">
+                                            Reserved for authentic customer experiences with Megha Electronics installations and support.
+                                        </p>
+                                    </div>
+                                    <div class="pt-3 mt-3 border-top small text-muted fw-semibold reviews-card-description">
+                                        Pending verified client submission
+                                    </div>
+                                </article>
                             </div>
-                            <div class="pt-3 mt-3 border-top small text-muted fw-semibold">
-                                Pending verified client submission
-                            </div>
-                        </article>
+                        @endfor
                     </div>
-                @endfor
+
+                    <div class="reviews-marquee-group reviews-marquee-group--clone" aria-hidden="true">
+                        @for ($i = 1; $i <= 4; $i++)
+                            <div class="reviews-marquee-card">
+                                <article class="testimonial-placeholder-card reviews-card-inner w-100 h-100">
+                                    <div>
+                                        <div class="testimonial-quote-icon reviews-card-icon">
+                                            <svg viewBox="0 0 24 24" fill="none">
+                                                <path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5m13-7h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <h3 class="h6 fw-bold text-navy mb-2 reviews-card-title">Verified Feedback Slot {{ sprintf('%02d', $i) }}</h3>
+                                        <p class="small text-muted mb-0 reviews-card-description">
+                                            Reserved for authentic customer experiences with Megha Electronics installations and support.
+                                        </p>
+                                    </div>
+                                    <div class="pt-3 mt-3 border-top small text-muted fw-semibold reviews-card-description">
+                                        Pending verified client submission
+                                    </div>
+                                </article>
+                            </div>
+                        @endfor
+                    </div>
+                </div>
             </div>
         </div>
     </section>

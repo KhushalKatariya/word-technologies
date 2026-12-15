@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (persist) {
             try {
                 localStorage.setItem('megha-theme', normalized);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         themeToggleButtons.forEach((btn) => {
@@ -113,27 +113,58 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Homepage services category filter
+    // Services page category filter
     const filterButtons = document.querySelectorAll('[data-service-filter]');
     const serviceCards = document.querySelectorAll('[data-service-item]');
-    if (filterButtons.length > 0 && serviceCards.length > 0) {
+    const serviceDetails = document.querySelectorAll('[data-service-detail]');
+    if (filterButtons.length > 0 && (serviceCards.length > 0 || serviceDetails.length > 0)) {
+        const applyServiceFilter = (selected) => {
+            filterButtons.forEach((btn) => {
+                const isActive = btn.getAttribute('data-service-filter') === selected;
+                btn.classList.toggle('is-active', isActive);
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+
+            const toggleFilteredElements = (elements) => {
+                elements.forEach((el) => {
+                    const cat = el.getAttribute('data-service-category');
+                    const show = cat === selected;
+                    el.classList.toggle('d-none', !show);
+                    if (show) {
+                        el.classList.add('is-visible');
+                        el.querySelectorAll('[data-reveal]').forEach((child) => {
+                            child.classList.add('is-visible');
+                        });
+                    }
+                });
+            };
+
+            toggleFilteredElements(serviceCards);
+            toggleFilteredElements(serviceDetails);
+        };
+
         filterButtons.forEach((button) => {
             button.addEventListener('click', () => {
                 const selected = button.getAttribute('data-service-filter');
-
-                filterButtons.forEach((btn) => {
-                    const isActive = btn === button;
-                    btn.classList.toggle('is-active', isActive);
-                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-                });
-
-                serviceCards.forEach((card) => {
-                    const cat = card.getAttribute('data-service-category');
-                    const show = selected === 'all' || cat === selected;
-                    card.classList.toggle('d-none', !show);
-                });
+                if (selected) {
+                    applyServiceFilter(selected);
+                }
             });
         });
+
+        const hashTarget = window.location.hash
+            ? document.getElementById(window.location.hash.slice(1))
+            : null;
+        const hashCategory = hashTarget?.getAttribute('data-service-category');
+        const initialButton = Array.from(filterButtons).find((btn) => btn.classList.contains('is-active')) || filterButtons[0];
+        const initialFilter = hashCategory || initialButton?.getAttribute('data-service-filter');
+
+        if (initialFilter) {
+            applyServiceFilter(initialFilter);
+            if (hashCategory && hashTarget) {
+                hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+            }
+        }
     }
 
     // Contact page quick interest chip selector

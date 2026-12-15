@@ -24,9 +24,9 @@
     <section class="section-space band-soft-mesh">
         <div class="container">
             @if ($products->isNotEmpty())
-                <div class="row g-4">
+                <div class="row g-3 g-lg-4 products-catalog-grid">
                     @foreach ($products as $product)
-                        <div class="col-md-6 col-lg-4" data-reveal>
+                        <div class="col-6 col-md-4 col-lg-4" data-reveal>
                             <x-product-card :product="$product" />
                         </div>
                     @endforeach

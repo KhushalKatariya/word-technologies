@@ -950,8 +950,165 @@ a:hover {
 
 .service-card-modern:hover {
     transform: translateY(-6px);
-    border-color: rgba(37, 99, 235, 0.45);
-    box-shadow: var(--shadow-md);
+    border-color: var(--blue);
+    box-shadow: 0 16px 36px rgba(37, 99, 235, 0.14);
+}
+
+/* ==========================================================================
+   TWO-ROW INFINITE SERVICES MARQUEE SLIDER
+   ========================================================================== */
+
+.services-marquee-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.services-marquee {
+    --marquee-gap: 1.25rem;
+    --cards-per-view: 4;
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0 18px;
+}
+
+.services-marquee-track {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    will-change: transform;
+}
+
+.services-marquee--rtl .services-marquee-track {
+    animation: servicesMarqueeRtl 38s linear infinite;
+}
+
+.services-marquee--ltr .services-marquee-track {
+    animation: servicesMarqueeLtr 42s linear infinite;
+}
+
+.services-marquee:hover .services-marquee-track,
+.services-marquee:focus-within .services-marquee-track {
+    animation-play-state: paused;
+}
+
+.services-marquee-group {
+    display: flex;
+    align-items: stretch;
+    flex-shrink: 0;
+    gap: var(--marquee-gap);
+    padding-right: var(--marquee-gap);
+}
+
+.service-marquee-card {
+    display: flex;
+    flex: 0 0 auto;
+    width: 290px;
+    width: calc((100cqw - (var(--cards-per-view) - 1) * var(--marquee-gap)) / var(--cards-per-view));
+}
+
+.service-marquee-card .service-card-modern {
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 18px rgba(16, 28, 61, 0.05);
+}
+
+[data-theme="dark"] .service-marquee-card .service-card-modern {
+    box-shadow: 0 6px 22px rgba(2, 6, 23, 0.4);
+}
+
+.service-marquee-card .service-icon-modern {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+}
+
+.service-marquee-card .service-icon-modern svg {
+    width: 22px;
+    height: 22px;
+}
+
+@keyframes servicesMarqueeRtl {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes servicesMarqueeLtr {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .services-marquee {
+        --cards-per-view: 3;
+        --marquee-gap: 1rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .service-marquee-card .service-card-modern p {
+        display: none !important;
+    }
+
+    .service-marquee-card .service-card-modern {
+        padding: 1.2rem;
+    }
+
+    .service-marquee-card .service-card-top {
+        margin-bottom: 0.85rem;
+    }
+
+    .service-marquee-card .service-icon-modern {
+        width: 42px;
+        height: 42px;
+    }
+
+    .service-marquee-card .service-icon-modern svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .service-marquee-card .service-card-modern h3 {
+        font-size: 0.96rem;
+        margin-bottom: 0.75rem;
+        flex-grow: 1;
+    }
+
+    .service-marquee-card .service-read-more {
+        font-size: 0.84rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .services-marquee {
+        --cards-per-view: 2;
+        --marquee-gap: 0.75rem;
+    }
+
+    .service-marquee-card .service-card-modern {
+        padding: 1.05rem 0.9rem;
+    }
+
+    .service-marquee-card .service-card-modern h3 {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .services-marquee {
+        --cards-per-view: 1.75;
+        --marquee-gap: 0.75rem;
+    }
 }
 
 .service-card-top {
@@ -1235,6 +1392,134 @@ a:hover {
 }
 
 /* ==========================================================================
+   SINGLE-ROW INFRASTRUCTURE INFINITE MARQUEE SLIDER
+   ========================================================================== */
+
+.infrastructure-marquee {
+    --infra-gap: 1.25rem;
+    --infra-cards: 4;
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0 18px;
+}
+
+.infrastructure-marquee-track {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    will-change: transform;
+    animation: infrastructureMarqueeRtl 38s linear infinite;
+}
+
+.infrastructure-marquee:hover .infrastructure-marquee-track,
+.infrastructure-marquee:focus-within .infrastructure-marquee-track {
+    animation-play-state: paused;
+}
+
+.infrastructure-marquee-group {
+    display: flex;
+    align-items: stretch;
+    flex-shrink: 0;
+    gap: var(--infra-gap);
+    padding-right: var(--infra-gap);
+}
+
+.infrastructure-marquee-card {
+    display: flex;
+    flex: 0 0 auto;
+    width: 290px;
+    width: calc((100cqw - (var(--infra-cards) - 1) * var(--infra-gap)) / var(--infra-cards));
+}
+
+.infrastructure-card-inner {
+    border-radius: 12px;
+    padding: 1.6rem;
+    background: var(--surface-elevated);
+    box-shadow: 0 4px 18px rgba(16, 28, 61, 0.05);
+}
+
+[data-theme="dark"] .infrastructure-card-inner {
+    box-shadow: 0 6px 22px rgba(2, 6, 23, 0.4);
+}
+
+.infrastructure-card-inner:hover {
+    border-color: var(--blue);
+    box-shadow: 0 16px 36px rgba(37, 99, 235, 0.14);
+}
+
+.infrastructure-card-title {
+    color: var(--navy);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+@keyframes infrastructureMarqueeRtl {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .infrastructure-marquee {
+        --infra-cards: 3;
+        --infra-gap: 1rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .infrastructure-card-description {
+        display: none !important;
+    }
+
+    .infrastructure-card-inner {
+        padding: 1.25rem;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .infrastructure-card-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        margin-bottom: 0.85rem;
+    }
+
+    .infrastructure-card-title {
+        font-size: 0.98rem;
+        margin-bottom: 0 !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .infrastructure-marquee {
+        --infra-cards: 2;
+        --infra-gap: 0.75rem;
+    }
+
+    .infrastructure-card-inner {
+        padding: 1.1rem 0.9rem;
+    }
+
+    .infrastructure-card-title {
+        font-size: 0.92rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .infrastructure-marquee {
+        --infra-cards: 1.75;
+        --infra-gap: 0.75rem;
+    }
+}
+
+/* ==========================================================================
    HOW IT WORKS TIMELINE
    ========================================================================== */
 
@@ -1303,34 +1588,41 @@ a:hover {
     margin: 0;
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 1024px) {
     .workflow-grid {
-        grid-template-columns: 1fr;
-        padding-left: 2.25rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+        padding-left: 0;
     }
 
     .workflow-grid::before {
-        top: 1.25rem;
-        bottom: 1.25rem;
-        left: 0.9rem;
-        right: auto;
-        width: 2px;
-        height: auto;
-        background: linear-gradient(180deg, var(--blue), var(--cyan));
+        display: none;
     }
 
-    .workflow-step-card {
-        text-align: left;
+    .workflow-step-card,
+    .workflow-grid .band-glass-card {
+        text-align: center !important;
+        padding: 1.25rem 0.95rem;
     }
 
     .workflow-step-badge {
-        position: absolute;
-        left: -2.25rem;
-        top: 1.35rem;
-        width: 40px;
-        height: 40px;
-        font-size: 0.85rem;
-        transform: translateX(-50%);
+        position: static;
+        transform: none;
+        width: 46px;
+        height: 46px;
+        font-size: 0.92rem;
+        margin: 0 auto 0.85rem;
+    }
+
+    .workflow-step-card p,
+    .workflow-grid .band-glass-card p {
+        display: none !important;
+    }
+
+    .workflow-step-card h3,
+    .workflow-grid .band-glass-card h3 {
+        font-size: 0.95rem;
+        margin-bottom: 0 !important;
     }
 }
 
@@ -1401,6 +1693,124 @@ a:hover {
 .testimonial-quote-icon svg {
     width: 20px;
     height: 20px;
+}
+
+/* ==========================================================================
+   SINGLE-ROW CLIENT REVIEWS INFINITE MARQUEE SLIDER
+   ========================================================================== */
+
+.reviews-marquee {
+    --reviews-gap: 1.25rem;
+    --reviews-cards: 4;
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0 18px;
+}
+
+.reviews-marquee-track {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    will-change: transform;
+    animation: reviewsMarqueeRtl 38s linear infinite;
+}
+
+.reviews-marquee:hover .reviews-marquee-track,
+.reviews-marquee:focus-within .reviews-marquee-track {
+    animation-play-state: paused;
+}
+
+.reviews-marquee-group {
+    display: flex;
+    align-items: stretch;
+    flex-shrink: 0;
+    gap: var(--reviews-gap);
+    padding-right: var(--reviews-gap);
+}
+
+.reviews-marquee-card {
+    display: flex;
+    flex: 0 0 auto;
+    width: 290px;
+    width: calc((100cqw - (var(--reviews-cards) - 1) * var(--reviews-gap)) / var(--reviews-cards));
+}
+
+.reviews-card-inner {
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 18px rgba(16, 28, 61, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.reviews-card-inner:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+    box-shadow: 0 16px 36px rgba(37, 99, 235, 0.12);
+}
+
+@keyframes reviewsMarqueeRtl {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .reviews-marquee {
+        --reviews-cards: 3;
+        --reviews-gap: 1rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .reviews-card-description {
+        display: none !important;
+    }
+
+    .reviews-card-inner {
+        padding: 1.25rem;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .reviews-card-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        margin: 0 auto 0.85rem;
+    }
+
+    .reviews-card-title {
+        font-size: 0.96rem;
+        margin-bottom: 0 !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .reviews-marquee {
+        --reviews-cards: 2;
+        --reviews-gap: 0.75rem;
+    }
+
+    .reviews-card-inner {
+        padding: 1.1rem 0.9rem;
+    }
+
+    .reviews-card-title {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .reviews-marquee {
+        --reviews-cards: 1.75;
+        --reviews-gap: 0.75rem;
+    }
 }
 
 /* ==========================================================================
@@ -2405,6 +2815,72 @@ a:hover {
     .hero-slide-bg {
         transform: none !important;
     }
+
+    .services-marquee-track {
+        animation: none !important;
+        transform: none !important;
+        width: 100%;
+    }
+
+    .services-marquee-group--clone {
+        display: none !important;
+    }
+
+    .services-marquee-group {
+        flex-wrap: wrap;
+        width: 100%;
+        padding-right: 0;
+        justify-content: center;
+    }
+
+    .service-marquee-card {
+        width: calc((100% - (var(--cards-per-view) - 1) * var(--marquee-gap)) / var(--cards-per-view));
+        min-width: 220px;
+    }
+
+    .infrastructure-marquee-track {
+        animation: none !important;
+        transform: none !important;
+        width: 100%;
+    }
+
+    .infrastructure-marquee-group--clone {
+        display: none !important;
+    }
+
+    .infrastructure-marquee-group {
+        flex-wrap: wrap;
+        width: 100%;
+        padding-right: 0;
+        justify-content: center;
+    }
+
+    .infrastructure-marquee-card {
+        width: calc((100% - (var(--infra-cards) - 1) * var(--infra-gap)) / var(--infra-cards));
+        min-width: 180px;
+    }
+
+    .reviews-marquee-track {
+        animation: none !important;
+        transform: none !important;
+        width: 100%;
+    }
+
+    .reviews-marquee-group--clone {
+        display: none !important;
+    }
+
+    .reviews-marquee-group {
+        flex-wrap: wrap;
+        width: 100%;
+        padding-right: 0;
+        justify-content: center;
+    }
+
+    .reviews-marquee-card {
+        width: calc((100% - (var(--reviews-cards) - 1) * var(--reviews-gap)) / var(--reviews-cards));
+        min-width: 180px;
+    }
 }
 
 /* ==========================================================================
@@ -2780,4 +3256,131 @@ a:hover {
     --bs-table-bg: transparent;
     --bs-table-color: var(--ink);
     --bs-table-border-color: var(--line);
+}
+
+/* ==========================================================================
+   SITE-WIDE COMPACT CARDS ON TABLET & MOBILE (SENSIBLE END-USER UX)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    /* Hide repeating descriptive paragraphs on tablet/mobile card grids */
+    .spotlight-body p,
+    .product-card-body p,
+    .services-overview-grid .service-card-modern p,
+    .related-services-row .service-card-modern p,
+    .domain-card-compact p,
+    .biometric-feature-card p {
+        display: none !important;
+    }
+
+    .spotlight-body,
+    .product-card-body {
+        padding: 1.05rem;
+    }
+
+    .spotlight-body h3,
+    .product-card-body h3 {
+        font-size: 1rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .services-overview-grid .service-card-modern,
+    .related-services-row .service-card-modern {
+        padding: 1.15rem;
+    }
+
+    .services-overview-grid .service-card-top,
+    .related-services-row .service-card-top {
+        margin-bottom: 0.8rem;
+    }
+
+    .services-overview-grid .service-icon-modern,
+    .related-services-row .service-icon-modern {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+    }
+
+    .services-overview-grid .service-icon-modern svg,
+    .related-services-row .service-icon-modern svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .services-overview-grid .service-card-modern h3,
+    .related-services-row .service-card-modern h3 {
+        font-size: 0.94rem;
+        margin-bottom: 0.7rem;
+        flex-grow: 1;
+    }
+
+    .domain-card-compact,
+    .biometric-feature-card {
+        padding: 1.2rem 0.95rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .domain-card-compact .icon-tile,
+    .biometric-feature-card .biometric-feature-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        margin: 0 auto 0.8rem;
+    }
+
+    .domain-card-compact h3,
+    .biometric-feature-card h3 {
+        font-size: 0.95rem;
+        margin-bottom: 0 !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* Smooth horizontal swipe strip for 3-card showcases on mobile (prevents orphan card gaps) */
+    .card-strip-mobile {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.65rem;
+    }
+
+    .card-strip-mobile::-webkit-scrollbar {
+        display: none;
+    }
+
+    .card-strip-mobile > * {
+        flex: 0 0 68% !important;
+        width: 68% !important;
+        max-width: 68% !important;
+        scroll-snap-align: start;
+    }
+
+    .services-overview-grid .service-card-modern,
+    .products-catalog-grid .product-card-body {
+        padding: 0.95rem 0.85rem;
+    }
+
+    .services-overview-grid .service-card-modern h3,
+    .products-catalog-grid .product-card-body h3 {
+        font-size: 0.88rem;
+    }
+
+    .products-catalog-grid .product-category-badge {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.55rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .card-strip-mobile > * {
+        flex: 0 0 74% !important;
+        width: 74% !important;
+        max-width: 74% !important;
+    }
 }

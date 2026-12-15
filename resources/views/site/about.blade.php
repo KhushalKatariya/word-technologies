@@ -122,30 +122,30 @@
                 align="center"
             />
 
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3" data-reveal>
-                    <article class="feature-card">
+            <div class="row g-3 g-lg-4">
+                <div class="col-6 col-lg-3" data-reveal>
+                    <article class="feature-card domain-card-compact">
                         <div class="icon-tile" aria-hidden="true"><x-service-icon name="biometric-time-attendance" /></div>
                         <h3>Workforce &amp; Attendance</h3>
                         <p>Biometric Time &amp; Attendance, Multi-Location Attendance, Payroll Management, and Visitor Management.</p>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-3" data-reveal>
-                    <article class="feature-card">
+                <div class="col-6 col-lg-3" data-reveal>
+                    <article class="feature-card domain-card-compact">
                         <div class="icon-tile" aria-hidden="true"><x-service-icon name="video-surveillance" /></div>
                         <h3>Surveillance &amp; Safety</h3>
                         <p>Video Surveillance (CCTV), Fire Alarm Systems, Video Door Phones, and Guard Tour monitoring.</p>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-3" data-reveal>
-                    <article class="feature-card">
+                <div class="col-6 col-lg-3" data-reveal>
+                    <article class="feature-card domain-card-compact">
                         <div class="icon-tile" aria-hidden="true"><x-service-icon name="access-control" /></div>
                         <h3>Access &amp; Perimeter</h3>
                         <p>Access Control Systems and Automatic Boom Barriers for controlled building and vehicle entry.</p>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-3" data-reveal>
-                    <article class="feature-card">
+                <div class="col-6 col-lg-3" data-reveal>
+                    <article class="feature-card domain-card-compact">
                         <div class="icon-tile" aria-hidden="true"><x-service-icon name="it-security-solutions" /></div>
                         <h3>IT Integration &amp; ELV</h3>
                         <p>EPABX, Public Announcement, GPS Fleet Tracking, ERP Integration, and Extra Low Voltage (ELV).</p>

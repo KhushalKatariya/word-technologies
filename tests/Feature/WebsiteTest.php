@@ -23,6 +23,14 @@ class WebsiteTest extends TestCase
             ->assertSee('Product information coming soon')
             ->assertSee('heroBannerSlider', false)
             ->assertSee('scrollToTopBtn', false)
+            ->assertSee('services-marquee--rtl', false)
+            ->assertSee('services-marquee--ltr', false)
+            ->assertSee('infrastructure-marquee', false)
+            ->assertSee('infrastructure-card-description', false)
+            ->assertSee('reviews-marquee', false)
+            ->assertSee('reviews-card-description', false)
+            ->assertSee('Biometric Time & Attendance')
+            ->assertSee('IT & Security Integration Solutions')
             ->assertDontSee('&amp;amp;', false);
 
         foreach (['about', 'products.index', 'services', 'services.biometric', 'gallery', 'contact', 'privacy', 'terms', 'admin.login'] as $name) {
@@ -30,6 +38,12 @@ class WebsiteTest extends TestCase
                 ->assertOk()
                 ->assertDontSee('&amp;amp;', false);
         }
+
+        $this->get(route('services'))
+            ->assertOk()
+            ->assertSee('data-service-filter="security"', false)
+            ->assertDontSee('data-service-filter="all"', false)
+            ->assertDontSee('service-quick-jump', false);
 
         foreach (array_keys(collect(config('megha.services'))->keyBy('id')->all()) as $serviceSlug) {
             if ($serviceSlug !== 'biometric-time-attendance') {

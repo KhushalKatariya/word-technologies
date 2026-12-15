@@ -22,7 +22,6 @@ class SiteController extends Controller
             'services' => Service::query()
                 ->where('is_published', true)
                 ->orderBy('sort_order')
-                ->take(3)
                 ->get(),
 
             'gallery' => GalleryImage::query()

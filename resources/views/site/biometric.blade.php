@@ -127,8 +127,8 @@
                 align="center"
             />
 
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4" data-reveal>
+            <div class="row g-3 g-lg-4">
+                <div class="col-6 col-md-4 col-lg-4" data-reveal>
                     <article class="biometric-feature-card">
                         <span class="biometric-feature-icon" aria-hidden="true">
                             <x-service-icon name="biometric-time-attendance" />
@@ -138,7 +138,7 @@
                     </article>
                 </div>
 
-                <div class="col-md-6 col-lg-4" data-reveal>
+                <div class="col-6 col-md-4 col-lg-4" data-reveal>
                     <article class="biometric-feature-card">
                         <span class="biometric-feature-icon" aria-hidden="true">
                             <x-service-icon name="payroll-management" />
@@ -148,7 +148,7 @@
                     </article>
                 </div>
 
-                <div class="col-md-6 col-lg-4" data-reveal>
+                <div class="col-6 col-md-4 col-lg-4" data-reveal>
                     <article class="biometric-feature-card">
                         <span class="biometric-feature-icon" aria-hidden="true">
                             <x-service-icon name="visitor-management" />
@@ -158,7 +158,7 @@
                     </article>
                 </div>
 
-                <div class="col-md-6 col-lg-4" data-reveal>
+                <div class="col-6 col-md-4 col-lg-4" data-reveal>
                     <article class="biometric-feature-card">
                         <span class="biometric-feature-icon" aria-hidden="true">
                             <x-service-icon name="guard-tour" />
@@ -168,7 +168,7 @@
                     </article>
                 </div>
 
-                <div class="col-md-6 col-lg-4" data-reveal>
+                <div class="col-6 col-md-4 col-lg-4" data-reveal>
                     <article class="biometric-feature-card">
                         <span class="biometric-feature-icon" aria-hidden="true">
                             <x-service-icon name="multi-location-attendance" />
@@ -178,7 +178,7 @@
                     </article>
                 </div>
 
-                <div class="col-md-6 col-lg-4" data-reveal>
+                <div class="col-6 col-md-4 col-lg-4" data-reveal>
                     <article class="biometric-feature-card">
                         <span class="biometric-feature-icon" aria-hidden="true">
                             <x-service-icon name="elv-solutions" />

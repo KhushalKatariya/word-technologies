@@ -2,6 +2,7 @@
     'service',
     'index' => null,
     'href' => null,
+    'isDuplicate' => false,
 ])
 
 @php
@@ -15,7 +16,7 @@
         : (isset($service['route']) ? route($service['route']) : route('services.show', $service['id'])));
 @endphp
 
-<article {{ $attributes->merge(['class' => 'service-card-modern h-100 d-flex flex-column']) }}>
+<article {{ $attributes->merge(['class' => 'service-card-modern h-100 w-100 d-flex flex-column']) }}>
     <div class="service-card-top">
         <span class="service-icon-modern">
             <x-service-icon :name="$iconKey" />
@@ -35,7 +36,9 @@
     @endif
 
     <div class="service-card-footer mt-auto">
-        <a href="{{ $linkUrl }}" class="service-read-more">
+        <a href="{{ $linkUrl }}"
+           class="service-read-more"
+           @if ($isDuplicate) tabindex="-1" @endif>
             Explore More
             <span aria-hidden="true">&rarr;</span>
         </a>

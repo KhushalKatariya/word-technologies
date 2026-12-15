@@ -6,6 +6,7 @@
 @section('content')
 @php
     $serviceItems = config('megha.services', []);
+    $defaultCategory = 'security';
 @endphp
 
 <main>
@@ -26,37 +27,55 @@
         </a>
     </x-page-hero>
 
-    <!-- QUICK JUMP BAR -->
-    <div class="service-quick-jump">
-        <div class="container">
-            <div class="service-quick-jump-list" aria-label="Jump to service">
-                @foreach ($serviceItems as $service)
-                    <a href="#{{ $service['id'] }}">{{ $service['name'] }}</a>
-                @endforeach
-            </div>
-        </div>
-    </div>
-
-    <!-- OVERVIEW GRID -->
+    <!-- OVERVIEW GRID WITH CATEGORY FILTER -->
     <section class="section-space band-soft-mesh">
         <div class="container">
             <x-section-heading
                 eyebrow="What We Offer"
                 title="Integrated Technology & Security Solutions"
-                description="Explore our full portfolio of electronic security, workforce management, communication, and ELV infrastructure solutions."
+                description="Filter by solution category to explore our portfolio of electronic security, workforce management, communication, and ELV solutions."
                 align="center"
             />
 
-            <div class="row g-4">
+            <div class="service-filter-bar" role="group" aria-label="Filter services by category">
+                <button type="button" class="service-filter-btn is-active" data-service-filter="security" aria-pressed="true">
+                    Security &amp; Surveillance
+                </button>
+                <button type="button" class="service-filter-btn" data-service-filter="workforce" aria-pressed="false">
+                    Workforce &amp; Attendance
+                </button>
+                <button type="button" class="service-filter-btn" data-service-filter="communication" aria-pressed="false">
+                    Communication &amp; ELV
+                </button>
+                <button type="button" class="service-filter-btn" data-service-filter="it_integration" aria-pressed="false">
+                    IT &amp; Integration
+                </button>
+                @if ($services->isNotEmpty())
+                    <button type="button" class="service-filter-btn" data-service-filter="other" aria-pressed="false">
+                        Additional Services
+                    </button>
+                @endif
+            </div>
+
+            <div class="row g-3 g-lg-4 services-overview-grid">
                 @foreach ($serviceItems as $index => $service)
-                    <div class="col-md-6 col-lg-4" data-reveal>
+                    @php
+                        $isDefaultCategory = ($service['category'] ?? '') === $defaultCategory;
+                    @endphp
+                    <div class="col-6 col-md-4 col-lg-4{{ $isDefaultCategory ? '' : ' d-none' }}"
+                         data-reveal
+                         data-service-item
+                         data-service-category="{{ $service['category'] }}">
                         <x-service-card :service="$service" :index="$index" />
                     </div>
                 @endforeach
 
                 @if ($services->isNotEmpty())
                     @foreach ($services as $dbService)
-                        <div class="col-md-6 col-lg-4" data-reveal>
+                        <div class="col-6 col-md-4 col-lg-4 d-none"
+                             data-reveal
+                             data-service-item
+                             data-service-category="other">
                             <x-service-card :service="$dbService" />
                         </div>
                     @endforeach
@@ -73,9 +92,12 @@
                 1 => 'band-gradient-blue',
                 default => 'band-gradient-cyan',
             };
+            $isDefaultCategory = ($service['category'] ?? '') === $defaultCategory;
         @endphp
-        <section class="service-detail-section {{ $bandClass }}"
-                 id="{{ $service['id'] }}">
+        <section class="service-detail-section {{ $bandClass }}{{ $isDefaultCategory ? '' : ' d-none' }}"
+                 id="{{ $service['id'] }}"
+                 data-service-detail
+                 data-service-category="{{ $service['category'] }}">
             <div class="container section-space">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-5" data-reveal="left">

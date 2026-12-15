@@ -203,9 +203,9 @@
                     </a>
                 </div>
 
-                <div class="row g-4">
+                <div class="row g-3 g-lg-4 related-services-row card-strip-mobile">
                     @foreach ($relatedServices as $related)
-                        <div class="col-md-6 col-lg-4" data-reveal>
+                        <div class="col-md-4" data-reveal>
                             <x-service-card :service="$related" />
                         </div>
                     @endforeach
