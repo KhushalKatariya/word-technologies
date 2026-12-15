@@ -22,11 +22,11 @@
             <x-service-icon :name="$iconKey" />
         </span>
 
-        @if (!is_null($index))
+        <!-- @if (!is_null($index))
             <span class="service-number-modern">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
         @elseif ($categoryLabel)
             <span class="service-cat-pill">{{ $categoryLabel }}</span>
-        @endif
+        @endif -->
     </div>
 
     <h3>{{ $name }}</h3>
